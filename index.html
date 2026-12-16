@@ -145,6 +145,41 @@ input[type=range]{width:min(100%,320px);accent-color:var(--acc);height:44px}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @keyframes bob{50%{transform:translateY(-6px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,51,74,.6),0 8px 0 #a31428}100%{box-shadow:0 0 0 26px rgba(232,51,74,0),0 8px 0 #a31428}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.kpis div{background:var(--soft);border-radius:18px;padding:14px 16px;display:grid;gap:2px}
+.kpis b{font-size:40px;line-height:1;color:var(--acc)}
+.kpis span{font-size:15px;color:var(--mute)}
+.chart{position:relative;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;height:180px;align-items:end;margin-top:10px;padding-bottom:22px}
+.chart::before{content:"";position:absolute;inset-inline:0;bottom:calc(22px + (100% - 22px) * var(--g));border-top:2px dashed var(--acc);opacity:.7}
+.col{height:100%;position:relative;display:flex;justify-content:center}
+.col i{position:absolute;bottom:0;width:100%;max-width:28px;background:var(--sky);border-radius:6px 6px 0 0;min-height:2px}
+.col i.full{background:var(--acc)}
+.col .v{position:absolute;font-size:13px;font-weight:700}
+.col small{position:absolute;bottom:-22px;font-size:12px;white-space:nowrap;color:var(--mute)}
+.prog{display:grid;gap:8px;margin-top:8px}
+.pr{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.pr.lk{opacity:.5}
+.pb{position:relative;height:14px;background:var(--soft);border-radius:8px;overflow:hidden}
+.pb i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:8px}
+.pb .b1{background:#ffd9a8}.pb .b2{background:var(--acc)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.week{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.day{display:grid;justify-items:center;gap:2px}
+.day span{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.day.full span{background:#fff0d6;box-shadow:inset 0 0 0 2px var(--acc)}
+.day.now span{outline:3px solid var(--acc);outline-offset:2px}
+.day small{margin:0!important;font-size:13px!important}
+.shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:14px}
+.item{background:var(--card);border-radius:24px;padding:14px;display:grid;justify-items:center;gap:8px;box-shadow:0 8px 0 rgba(0,0,0,.14);border:4px solid transparent}
+.item.on{border-color:var(--ok)}
+.item svg{width:110px;height:auto}
+.item .btn{display:flex;gap:6px;align-items:center}
+.ov{position:fixed;inset:0;background:rgba(10,20,60,.82);z-index:7;display:grid;place-items:center;padding:16px;cursor:pointer}
+.ovc{display:grid;justify-items:center;gap:14px;text-align:center;max-width:420px}
+.chest{width:min(240px,60vw);animation:wiggle 1.2s ease-in-out infinite}
+.ov[data-open] .chest{animation:pop .5s}
+.gift{background:var(--card);border-radius:24px;padding:14px 20px;display:grid;justify-items:center;gap:6px;animation:pop .5s}
+@keyframes wiggle{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}}
 .owl{animation:bob 2.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -153,6 +188,7 @@ input[type=range]{width:min(100%,320px);accent-color:var(--acc);height:44px}
 <header id="top">
   <h1 id="ttl">הקלפים של ניקי</h1>
   <div class="pill" title="מטבעות"><span class="coin"></span><span id="coins">0</span></div>
+  <div class="pill" title="ימים ברצף" id="stkp"></div>
   <div class="pill" title="רמה">רמה <span id="lv">1</span></div>
   <button class="gear" data-a="settings" aria-label="הגדרות"><svg viewBox="0 0 24 24" fill="#fff"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button>
 </header>
@@ -160,11 +196,25 @@ input[type=range]{width:min(100%,320px);accent-color:var(--acc);height:44px}
 <script src="words.js"></script>
 <script>
 {
-const OWL=`<svg class="owl" viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="124" rx="34" ry="5" fill="rgba(0,0,0,.18)"/><path d="M22 40 Q20 14 34 22 L44 30 Q60 24 76 30 L86 22 Q100 14 98 40 Q108 70 96 100 Q84 122 60 122 Q36 122 24 100 Q12 70 22 40Z" fill="#ff8a3d"/><path d="M30 92 Q60 132 90 92 Q86 70 60 66 Q34 70 30 92Z" fill="#ffd9a8"/><path d="M28 70 Q14 86 26 104 Q34 92 34 76Z" fill="#e0651c"/><path d="M92 70 Q106 86 94 104 Q86 92 86 76Z" fill="#e0651c"/><circle cx="43" cy="50" r="17" fill="#fff"/><circle cx="77" cy="50" r="17" fill="#fff"/><circle cx="46" cy="52" r="8" fill="#14213d"/><circle cx="74" cy="52" r="8" fill="#14213d"/><circle cx="49" cy="49" r="3" fill="#fff"/><circle cx="77" cy="49" r="3" fill="#fff"/><path d="M54 64 L66 64 L60 76Z" fill="#ffc21a"/><path d="M50 122 l-6 6 M60 122 v7 M70 122 l6 6" stroke="#ffc21a" stroke-width="4" stroke-linecap="round"/></svg>`;
+const owlSvg=(acc,st)=>`<svg class="owl" ${st||''} viewBox="0 -24 120 154" aria-hidden="true"><ellipse cx="60" cy="124" rx="34" ry="5" fill="rgba(0,0,0,.18)"/><path d="M22 40 Q20 14 34 22 L44 30 Q60 24 76 30 L86 22 Q100 14 98 40 Q108 70 96 100 Q84 122 60 122 Q36 122 24 100 Q12 70 22 40Z" fill="#ff8a3d"/><path d="M30 92 Q60 132 90 92 Q86 70 60 66 Q34 70 30 92Z" fill="#ffd9a8"/><path d="M28 70 Q14 86 26 104 Q34 92 34 76Z" fill="#e0651c"/><path d="M92 70 Q106 86 94 104 Q86 92 86 76Z" fill="#e0651c"/><circle cx="43" cy="50" r="17" fill="#fff"/><circle cx="77" cy="50" r="17" fill="#fff"/><circle cx="46" cy="52" r="8" fill="#14213d"/><circle cx="74" cy="52" r="8" fill="#14213d"/><circle cx="49" cy="49" r="3" fill="#fff"/><circle cx="77" cy="49" r="3" fill="#fff"/><path d="M54 64 L66 64 L60 76Z" fill="#ffc21a"/><path d="M50 122 l-6 6 M60 122 v7 M70 122 l6 6" stroke="#ffc21a" stroke-width="4" stroke-linecap="round"/>${acc}</svg>`;
+const OWLX=(st)=>owlSvg(['neck','face','hat'].map(k=>{const it=ITEMS.find(x=>x.id===S.wear[k]);return it?it.svg:''}).join(''),st);
 const SPK=`<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const SNAIL=`<svg viewBox="0 0 24 24" fill="#fff"><circle cx="13" cy="12" r="6"/><path d="M10 12a3 3 0 1 0 3-3" stroke="#12a85c" stroke-width="1.6" fill="none"/><path d="M2 19h18a3 3 0 0 0 0-2H5L3 12z"/></svg>`;
 const MICI=`<svg viewBox="0 0 24 24" fill="#fff"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const STAR=`<svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z" fill="#ffc21a" stroke="#e09b00" stroke-width="1"/></svg>`;
+const ITEMS=[
+ {id:'party',slot:'hat',he:'כובע מסיבה',p:30,svg:`<path d="M44 28 L60 -14 L76 28Z" fill="#e8334a"/><path d="M49 16 L71 16 M53 5 L67 5" stroke="#ffc21a" stroke-width="4"/><circle cx="60" cy="-15" r="6" fill="#ffc21a"/>`},
+ {id:'bow',slot:'neck',he:'פפיון',p:35,svg:`<path d="M60 84 L42 75 L42 94Z M60 84 L78 75 L78 94Z" fill="#e8334a"/><circle cx="60" cy="84" r="5" fill="#b3122a"/>`},
+ {id:'cap',slot:'hat',he:'כובע מצחייה',p:45,svg:`<path d="M28 30 Q30 2 60 2 Q90 2 92 30Z" fill="#2f6dff"/><path d="M88 26 Q108 22 114 32 L88 32Z" fill="#1747c4"/><circle cx="60" cy="3" r="4" fill="#fff"/>`},
+ {id:'scarf',slot:'neck',he:'צעיף',p:50,svg:`<path d="M30 78 Q60 94 90 78 L90 89 Q60 105 30 89Z" fill="#12a85c"/><path d="M70 92 L76 118 L87 114 L81 89Z" fill="#0b7a42"/>`},
+ {id:'shades',slot:'face',he:'משקפי שמש',p:60,svg:`<rect x="24" y="38" width="34" height="22" rx="10" fill="#14213d"/><rect x="62" y="38" width="34" height="22" rx="10" fill="#14213d"/><path d="M57 45h6" stroke="#14213d" stroke-width="4"/><path d="M31 44h9M69 44h9" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`},
+ {id:'phones',slot:'hat',he:'אוזניות',p:70,svg:`<path d="M20 52 Q20 4 60 4 Q100 4 100 52" stroke="#14213d" stroke-width="7" fill="none"/><rect x="10" y="42" width="17" height="28" rx="8" fill="#e8334a"/><rect x="93" y="42" width="17" height="28" rx="8" fill="#e8334a"/>`},
+ {id:'wizard',slot:'hat',he:'כובע קוסם',p:90,svg:`<path d="M24 30 Q60 16 96 30 L68 -20 Q62 -24 56 -16Z" fill="#7b5cff"/><path d="M61 0 l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#ffc21a"/>`},
+ {id:'crown',slot:'hat',he:'כתר',p:120,svg:`<path d="M34 30 L34 2 L47 16 L60 -6 L73 16 L86 2 L86 30Z" fill="#ffc21a" stroke="#e09b00" stroke-width="2"/><circle cx="60" cy="20" r="4" fill="#e8334a"/><circle cx="45" cy="23" r="3" fill="#2f6dff"/><circle cx="75" cy="23" r="3" fill="#12a85c"/>`}
+];
+const MILES=[3,7,14,21,30,50,75,100];
+const FLAME=`<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#ff7a1a"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 1.5-3 .3 1 .8 1.5 1.5 1.5 0-1.5-.5-2.5 0-3.5z" fill="#ffd34d"/></svg>`;
+const CHEST=open=>`<svg viewBox="0 0 160 140" class="chest">${open?'<circle cx="80" cy="62" r="56" fill="#ffe680" opacity=".55"/><path d="M80 20 l6 18 18 0-14 11 5 18-15-11-15 11 5-18-14-11 18 0z" fill="#fff"/>':''}<rect x="24" y="70" width="112" height="60" rx="10" fill="#b0652a"/><rect x="24" y="70" width="112" height="12" fill="#8a4a1a"/><rect x="72" y="70" width="16" height="60" fill="#ffc21a"/>${open?'<path d="M24 70 L30 30 Q80 14 130 30 L136 70Z" fill="#c97935" transform="rotate(-18 24 70)"/>':'<path d="M24 72 Q24 34 80 34 Q136 34 136 72Z" fill="#c97935"/><rect x="72" y="34" width="16" height="38" fill="#ffc21a"/><rect x="70" y="64" width="20" height="18" rx="4" fill="#e09b00"/><circle cx="80" cy="73" r="3" fill="#6b3a10"/>'}</svg>`;
 const MI={
  learn:`<svg viewBox="0 0 56 56"><rect x="8" y="10" width="30" height="40" rx="6" fill="#ffc21a" transform="rotate(-8 23 30)"/><rect x="18" y="6" width="30" height="40" rx="6" fill="#ff7a1a"/><path d="M27 26h12M33 20v12" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>`,
  quiz:`<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#2f6dff"/><path d="M16 24v8h6l8 6V18l-8 6z" fill="#fff"/><path d="M35 22a8 8 0 0 1 0 12M39 17a14 14 0 0 1 0 22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
@@ -182,17 +232,22 @@ const MODES=[
  ['say','אמרו בקול','אומרים את המילה למיקרופון, והינשוף בודק']
 ];
 const GOAL=10, UNLOCK=.6;
-const app=document.getElementById('app');
-let S={coins:20,xp:0,lv:{},seen:{},goal:0,day:'',voice:'',rate:.85,all:false,name:'ניקי',en:'Nicky',g:'m'}, G=null, AC=null, REC=null;
+const app=document.getElementById('app');document.getElementById('stkp').innerHTML=FLAME+'<span id="stk">0</span>';
+let S={coins:20,xp:0,lv:{},seen:{},goal:0,day:'',voice:'',rate:.85,all:false,name:'ניקי',en:'Nicky',g:'m',days:{},owned:[],wear:{},chests:0,miss:{}}, G=null, AC=null, REC=null;
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const g=(m,f)=>S.g==='f'?f:m, esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), NM=()=>esc(S.name||'');
 let hiSaid=false;
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dk(new Date());
+function newDay(){const t=today();if(S.day!==t){S.day=t;S.goal=0;save()}}
+function streak(){let n=0;const d=new Date();if((S.days[dk(d)]||0)<GOAL)d.setDate(d.getDate()-1);while((S.days[dk(d)]||0)>=GOAL){n++;d.setDate(d.getDate()-1)}return n}
+function hit(){newDay();G.ok++;S.goal++;S.xp+=10;S.days[S.day]=S.goal;if(S.goal===GOAL){S.cp=S.day;setTimeout(()=>toast('המשימה היומית הושלמה! תיבת אוצר מחכה בסוף הסיבוב'),400)}save()}
 const P=id=>id==='review'&&G?G.w:PACKS.find(p=>p.id===id);
 const L=k=>S.lv[k]||0;
 const tier=l=>l>=5?'gold':l>=3?'silver':l>=1?'bronze':'new';
 const pic=e=>e.startsWith('#')?`<span class="num">${e.slice(1)}</span>`:`<img src="img/${e}.webp" alt="" loading="lazy">`;
 function save(){try{localStorage.setItem('kv2',JSON.stringify(S))}catch(e){}}
-function hud(){const t=S.name?'הקלפים של '+S.name:'קלפי מילים';document.getElementById('ttl').textContent=t;document.title=t;document.getElementById('coins').textContent=S.coins;document.getElementById('lv').textContent=1+Math.floor(S.xp/100)}
+function hud(){const t=S.name?'הקלפים של '+S.name:'קלפי מילים';document.getElementById('ttl').textContent=t;document.title=t;document.getElementById('stk').textContent=streak();document.getElementById('coins').textContent=S.coins;document.getElementById('lv').textContent=1+Math.floor(S.xp/100)}
 
 /* ---------- voices ---------- */
 const BADV=/novelty|bells|bad news|good news|whisper|zarvox|trinoids|albert|bubbles|boing|cellos|organ|jester|wobble|superstar|ralph|fred|junior|kathy|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley/i;
@@ -216,17 +271,77 @@ function weak(n){return sh(PACKS.filter(p=>lvOpen(p.lv)).flatMap(p=>p.w).filter(
 /* ---------- screens ---------- */
 function home(){
  G=null;window.scrollTo(0,0);
- const pct=Math.min(100,S.goal/GOAL*100);
- const msg=S.goal>=GOAL?`כל הכבוד ${NM()}! המשימה של היום הושלמה`:`היי ${NM()}! אני פִּיפּ. ${g('בוא','בואי')} נאסוף קלפים באנגלית`;
+ newDay();if(S.cp===today())setTimeout(openChest,600);const pct=Math.min(100,S.goal/GOAL*100),sk=streak(),doneToday=S.goal>=GOAL;
+ const msg=doneToday?`כל הכבוד ${NM()}! המשימה של היום הושלמה. ${g('חזור','חזרי')} מחר כדי להמשיך את הרצף`:sk>0?`היי ${NM()}! יש לך רצף של ${sk} ${sk===1?'יום':'ימים'}. ${g('השלם','השלימי')} את המשימה היום כדי לשמור עליו`:`היי ${NM()}! אני פִּיפּ. ${g('בוא','בואי')} נאסוף קלפים באנגלית`;
+ const nm=MILES.find(m=>m>sk);
  const rv=weak(10);
- app.innerHTML=`<section class="hero">${OWL}<div class="bubble">${msg}<small>משימה יומית: ${Math.min(S.goal,GOAL)} מתוך ${GOAL} תשובות נכונות, ובסוף תיבת אוצר</small><div class="goal"><i style="width:${pct}%"></i></div></div></section>
+ app.innerHTML=`<section class="hero">${OWLX()}<div class="bubble">${msg}<small>משימה יומית: ${Math.min(S.goal,GOAL)} מתוך ${GOAL} תשובות נכונות, ובסוף תיבת אוצר</small><div class="goal"><i style="width:${pct}%"></i></div>${week()}<small>${nm?`עוד ${nm-sk} ${nm-sk===1?'יום':'ימים'} ברצף, ומקבלים מתנה לפיפ`:''}</small></div></section>
  ${rv.length>=4?`<button class="review" data-a="play" data-m="quiz" data-id="review">${pic(rv[0][2])}<div><b>חזרה יומית</b>10 מילים שכדאי לחזק, מכל החבילות</div><span class="btn small">יאללה</span></button>`:''}
  ${LEVELS.map(([n,name])=>{const open=lvOpen(n),ps=PACKS.filter(p=>p.lv===n);const need=n>1&&!open?Math.ceil(lvWords(n-1).length*UNLOCK)-lvWords(n-1).filter(x=>L(x[0])>=1).length:0;
   return `<div class="lvhead"><h2>${name}</h2><span>${ps.reduce((a,p)=>a+p.w.length,0)} מילים</span></div>
   ${!open?`<div class="lockmsg">השלב נפתח אחרי שעונים נכון על עוד ${need} מילים משלב ${n-1}</div>`:''}
   <div class="packs">${ps.map(p=>{const s=p.w.filter(x=>L(x[0])>=3).length;return `<button class="pack${open?'':' locked'}" style="--c:${p.c}" ${open?`data-a="pack" data-id="${p.id}"`:'aria-disabled="true"'}><div class="pics">${p.w.slice(0,3).map(x=>pic(x[2])).join('')}</div><b>${p.he}</b><div class="bar"><i style="width:${s/p.w.length*100}%"></i></div><span>${s} מתוך ${p.w.length} קלפי כסף וזהב</span></button>`}).join('')}</div>`}).join('')}
+ <h2>החנות של פיפ</h2>
+ <div class="panel" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><b style="font-size:20px">${g('קנה','קני')} לפיפ כובעים ובגדים</b><div class="hint" style="text-align:start">יש לך ${S.coins} מטבעות. ${S.owned.length} מתוך ${ITEMS.length} פריטים נאספו</div></div><button class="btn" data-a="shop">לחנות</button></div></div>
  <h2>האלבום שלי</h2>
  <div class="panel"><div class="row" style="justify-content:space-between"><div><b style="font-size:20px">${Object.keys(S.seen).length} מתוך ${PACKS.reduce((a,p)=>a+p.w.length,0)} קלפים נאספו</b><div class="hint" style="text-align:start">כל תשובה נכונה משדרגת קלף: חדש, ארד, כסף, זהב</div></div><button class="btn" data-a="album">לאלבום</button></div></div>`;
+}
+function week(){const D='אבגדהוש',d=new Date(),out=[];d.setDate(d.getDate()-6);for(let i=0;i<7;i++){const k=dk(d),v=S.days[k]||0,t=k===today();out.push(`<div class="day${v>=GOAL?' full':''}${t?' now':''}"><span>${v>=GOAL?FLAME:v?Math.min(v,GOAL):''}</span><small>${D[d.getDay()]}׳</small></div>`);d.setDate(d.getDate()+1)}return `<div class="week">${out.join('')}</div>`}
+function stats(){
+ const all=PACKS.flatMap(p=>p.w),open=all.filter(x=>lvOpen(PACKS.find(p=>p.w.includes(x)).lv));
+ const n=t=>all.filter(x=>L(x[0])>=t).length;
+ const d=new Date(),days=[];for(let i=13;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);days.push([x,S.days[dk(x)]||0])}
+ let a30=0,c30=0;for(let i=0;i<30;i++){const x=new Date(d);x.setDate(d.getDate()-i);const v=S.days[dk(x)]||0;if(v)a30++;c30+=v}
+ const weakW=all.filter(x=>S.seen[x[0]]).map(x=>[x,(S.miss[x[0]]||0)*2-L(x[0])]).filter(z=>S.miss[z[0][0]]).sort((a,b)=>b[1]-a[1]).slice(0,10).map(z=>z[0]);
+ const lvl=LEVELS.filter(l=>lvOpen(l[0])).pop();
+ return {all,learned:n(1),silver:n(3),gold:n(5),seen:Object.keys(S.seen).length,days,a30,c30,weakW,lvl,sk:streak()}
+}
+function report(){
+ G=null;window.scrollTo(0,0);const t=stats(),mx=Math.max(GOAL,...t.days.map(x=>x[1]));
+ const D='אבגדהוש';
+ app.innerHTML=`<div class="gbar"><button class="x" data-a="settings" aria-label="חזרה">›</button><h2 style="margin:0">דוח ההתקדמות של ${NM()}</h2></div>
+ <div class="panel set">
+  <div class="kpis">
+   <div><b>${t.learned}</b><span>מילים שנענו נכון לפחות פעם אחת, מתוך ${t.all.length}</span></div>
+   <div><b>${t.silver}</b><span>מילים בדרגת כסף או זהב (נלמדו היטב)</span></div>
+   <div><b>${t.sk}</b><span>ימים ברצף עם משימה יומית מלאה</span></div>
+   <div><b>${t.a30}</b><span>ימים פעילים ב־30 הימים האחרונים</span></div>
+  </div>
+  <div><h3>תשובות נכונות ביום, שבועיים אחרונים</h3><div class="hint" style="text-align:start">הקו המקווקו הוא המשימה היומית (${GOAL} תשובות)</div>
+   <div class="chart" style="--g:${GOAL/mx}">${t.days.map(([x,v])=>`<div class="col"><span class="v" style="bottom:calc(${v/mx*100}% + 2px)">${v||''}</span><i style="height:${v/mx*100}%" class="${v>=GOAL?'full':''}"></i><small>${D[x.getDay()]}׳ ${x.getDate()}</small></div>`).join('')}</div></div>
+  <div><h3>התקדמות בכל חבילה</h3><div class="hint" style="text-align:start">שלב נוכחי: ${t.lvl?t.lvl[1]:''}</div>
+   <div class="prog">${PACKS.map(p=>{const a=p.w.filter(x=>L(x[0])>=1).length,b=p.w.filter(x=>L(x[0])>=3).length;return `<div class="pr${lvOpen(p.lv)?'':' lk'}"><span>${p.he}</span><div class="pb"><i class="b1" style="width:${a/p.w.length*100}%"></i><i class="b2" style="width:${b/p.w.length*100}%"></i></div><small>${b}/${p.w.length}</small></div>`}).join('')}</div>
+   <div class="hint" style="text-align:start">כהה: נלמדו היטב. בהיר: נענו נכון לפחות פעם אחת.</div></div>
+  <div><h3>מילים שכדאי לתרגל</h3>${t.weakW.length?`<div class="deck">${t.weakW.map(x=>`<div class="mini ${tier(L(x[0]))}">${pic(x[2])}<div class="w en">${x[0]}</div><div class="t">${x[1]} · ${S.miss[x[0]]} טעויות</div></div>`).join('')}</div>`:'<div class="hint" style="text-align:start">עוד אין טעויות שנרשמו.</div>'}</div>
+  <div class="row"><button class="btn" data-a="share">שיתוף הדוח</button><a class="btn ok" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(reportText())}">שליחה בוואטסאפ</a><button class="btn alt" data-a="copyrep">העתקה</button></div>
+  <div class="hint" style="text-align:start">הדוח נבנה מההתקדמות שנשמרה בדפדפן של המכשיר הזה. כדי לראות אותו ממכשיר אחר, אפשר לשלוח אותו לעצמכם בוואטסאפ.</div>
+ </div>`;
+}
+function reportText(){const t=stats();return `דוח התקדמות באנגלית: ${S.name||''}
+מילים שנענו נכון: ${t.learned} מתוך ${t.all.length}
+נלמדו היטב (כסף/זהב): ${t.silver}
+רצף משימות יומיות: ${t.sk} ימים
+ימים פעילים ב־30 יום: ${t.a30}, תשובות נכונות: ${t.c30}
+שבוע אחרון: ${t.days.slice(-7).map(x=>x[1]).join(', ')}
+${t.weakW.length?'לתרגל: '+t.weakW.slice(0,8).map(x=>x[0]+' ('+x[1]+')').join(', '):''}`}
+function shop(){
+ G=null;window.scrollTo(0,0);
+ app.innerHTML=`<div class="gbar"><button class="x" data-a="home" aria-label="חזרה">›</button><h2 style="margin:0">החנות של פיפ</h2><div class="pill"><span class="coin"></span>${S.coins}</div></div>
+ <div class="shop">${ITEMS.map(it=>{const own=S.owned.includes(it.id),on=S.wear[it.slot]===it.id;return `<div class="item${on?' on':''}">${owlSvg(it.svg)}<b>${it.he}</b>${own?`<button class="btn small ${on?'alt':'ok'}" data-a="wear" data-id="${it.id}">${on?g('הורד','הורידי'):g('לבש','לבשי')}</button>`:`<button class="btn small" data-a="buy" data-id="${it.id}" ${S.coins<it.p?'disabled style="opacity:.55"':''}><span class="coin"></span> ${it.p}</button>`}</div>`}).join('')}</div>
+ <p class="note">מטבעות מרוויחים על כל תשובה נכונה, ובתיבת האוצר היומית. על רצף של ${MILES.slice(0,3).join(', ')} ימים ועוד מקבלים פריט במתנה.</p>`;
+}
+function openChest(){
+ if(document.querySelector('.ov')||S.cp!==today())return;
+ const sk=streak(),mile=MILES.includes(sk)&&!(S.mile||{})[sk];
+ const bonus=25+Math.floor(Math.random()*21)+Math.min(50,sk*5);
+ let gift=null;if(mile){gift=ITEMS.find(x=>!S.owned.includes(x.id));S.mile=Object.assign(S.mile||{},{[sk]:1})}
+ const o=document.createElement('div');o.className='ov';
+ o.innerHTML=`<div class="ovc">${CHEST(false)}<h2 style="color:#fff;margin:0">תיבת האוצר של היום!</h2><div style="color:#fff">${g('לחץ','לחצי')} על התיבה כדי לפתוח</div></div>`;
+ document.body.appendChild(o);tone([[392,.12],[523,.12]]);
+ o.onclick=()=>{if(o.dataset.open){o.remove();if(G&&app.querySelector('[data-a=chest]'))app.querySelector('[data-a=chest]').remove();return}
+  o.dataset.open=1;S.cp='';S.coins+=bonus;S.chests=(S.chests||0)+1;if(gift){S.owned.push(gift.id);S.wear[gift.slot]=gift.id}save();hud();fanfare();confetti();
+  if(S.en)say('Amazing, '+S.en+'! '+(sk>1?sk+' days in a row!':''));
+  o.querySelector('.ovc').innerHTML=`${CHEST(true)}<div class="earn"><div><span class="coin"></span>+${bonus}</div><div>${FLAME} ${sk} ${sk===1?'יום':'ימים'} ברצף</div></div>${gift?`<div class="gift">${owlSvg(gift.svg,'style="width:120px"')}<b>מתנה על הרצף: ${gift.he} לפיפ!</b></div>`:''}<div style="color:#fff">${g('לחץ','לחצי')} כדי להמשיך</div>`};
 }
 function pack(id){
  G=null;if(!hiSaid&&S.en){hiSaid=true;say('Hi '+S.en+'! Let\'s play!')}window.scrollTo(0,0);const p=P(id);
@@ -245,6 +360,7 @@ function settings(){
  G=null;window.scrollTo(0,0);const vs=voices().slice(0,10),cur=voice();
  app.innerHTML=`<div class="gbar"><button class="x" data-a="home" aria-label="חזרה">›</button><h2 style="margin:0">הגדרות להורים</h2></div>
  <div class="panel set">
+  <button class="btn" data-a="report" style="justify-self:start">דוח ההתקדמות של ${NM()||'הילד'}</button>
   <div><h3>מי משחק?</h3><div class="row"><label class="fld">שם בעברית<input id="pn" value="${NM()}" maxlength="20"></label><label class="fld">שם באנגלית (לקריאה בקול)<input id="pe" class="en" value="${esc(S.en||'')}" maxlength="20"></label></div><div class="row" style="margin-top:8px"><label class="switch"><input type="radio" name="pg" value="m" ${S.g!=='f'?'checked':''}> לפנות בלשון זכר</label><label class="switch"><input type="radio" name="pg" value="f" ${S.g==='f'?'checked':''}> לפנות בלשון נקבה</label></div></div>
   <div><h3>הקול שמקריא באנגלית</h3><div class="hint" style="text-align:start">הקולות מגיעים מהמכשיר. קולות עם המילים Natural, Online או Enhanced נשמעים הכי טבעי. ב־Edge ובכרום יש בדרך כלל את הטובים ביותר.</div></div>
   <div class="set" style="gap:8px">${vs.length?vs.map((v,i)=>`<div class="vrow${cur&&v.name===cur.name?' on':''}"><div class="n en" style="text-align:left">${v.name.replace(/</g,'')}<small>${v.lang}${i===0?' · מומלץ':''}</small></div><button class="btn small alt" data-a="vtest" data-i="${i}">נסו</button><button class="btn small" data-a="vpick" data-i="${i}">בחרו</button></div>`).join(''):'<div class="hint">לא נמצאו קולות באנגלית במכשיר הזה.</div>'}</div>
@@ -309,7 +425,7 @@ function spell(){
 }
 function placeLetter(btn){
  const s=document.getElementById('s'+G.pos);s.textContent=G.word[G.pos];s.className='slot f';btn.classList.add('used');G.pos++;
- if(G.pos>=G.word.length){const ok=G.miss<2;ok?G.ok++:G.bad++;up(G.word,ok?1:0);gain(8);yay();say(G.word);G.i++;setTimeout(spell,1300)}
+ if(G.pos>=G.word.length){const ok=G.miss<2;ok?hit():(G.bad++,miss(G.word));up(G.word,ok?1:0);gain(8);yay();say(G.word);G.i++;setTimeout(spell,1300)}
 }
 /* say-it-aloud */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -340,29 +456,30 @@ function listen(){
 }
 function judge(alts,x){
  const said=alts[0]||'';
- if(heard(alts,x[0])){G.ok++;up(x[0],1);gain(6);yay();status('מעולה '+S.name+'! אמרת "'+said+'"','good');G.i++;setTimeout(sayMode,1500);return}
+ if(heard(alts,x[0])){hit();up(x[0],1);gain(6);yay();status('מעולה '+S.name+'! אמרת "'+said+'"','good');G.i++;setTimeout(sayMode,1500);return}
  G.tries++;nope();
- if(G.tries>=3){G.bad++;status('שמעתי "'+said+'". נתרגל את המילה הזאת שוב בפעם הבאה.','badx');say(x[0],1);G.i++;setTimeout(sayMode,2600);return}
+ if(G.tries>=3){G.bad++;miss(x[0]);status('שמעתי "'+said+'". נתרגל את המילה הזאת שוב בפעם הבאה.','badx');say(x[0],1);G.i++;setTimeout(sayMode,2600);return}
  status('שמעתי "'+said+'". '+g('הקשב שוב ונסה','הקשיבי שוב ונסי')+' עוד פעם','badx');setTimeout(()=>say(x[0],1),500);
 }
 function gain(n){G.coins+=n;S.coins+=n;hud();save()}
 function result(){
  const tot=G.ok+G.bad||1, acc=G.ok/tot, st=acc>=.9?3:acc>=.65?2:1;
- const before=S.goal,lvBefore=LEVELS.map(l=>lvOpen(l[0]));S.goal+=G.ok;S.xp+=G.ok*10;
- const chest=before<GOAL&&S.goal>=GOAL;if(chest){S.coins+=30;G.coins+=30}
+  const lvBefore=LEVELS.map(l=>lvOpen(l[0]));
+ const chest=S.cp===today();
  const newLv=LEVELS.find((l,i)=>!lvBefore[i]&&lvOpen(l[0]));
- save();hud();fanfare();confetti();if(S.en)setTimeout(()=>say((st===3?'Perfect, ':st===2?'Great job, ':'Well done, ')+S.en+'!'),900);
+ save();hud();fanfare();confetti();if(chest)setTimeout(openChest,700);else if(S.en)setTimeout(()=>say((st===3?'Perfect, ':st===2?'Great job, ':'Well done, ')+S.en+'!'),900);
  const all=PACKS.flatMap(p=>p.w),ups=[...G.ups].map(k=>all.find(x=>x[0]===k)).filter(Boolean);
- app.innerHTML=`<div class="panel res" style="margin-top:12px">${OWL.replace('class="owl"','class="owl" style="width:110px"')}
+ app.innerHTML=`<div class="panel res" style="margin-top:12px">${OWLX('style="width:110px"')}
  <h2 style="color:var(--ink);margin:0">${st===3?'מושלם, '+NM()+'!':st===2?'יופי של עבודה, '+NM()+'!':'כל הכבוד על הניסיון, '+NM()+'!'}</h2>
  <div class="stars">${[1,2,3].map(i=>`<span class="${i<=st?'':'off'}">${STAR}</span>`).join('')}</div>
  <div class="earn"><div><span class="coin"></span>+${G.coins}</div><div>${G.ok} נכונות</div><div>+${G.ok*10} נק׳ ניסיון</div></div>
- ${chest?'<div class="bubble" style="background:#fff3c4;color:#3a2a00">פתחת את תיבת האוצר היומית! 30 מטבעות בונוס</div>':''}
+ ${chest?`<button class="btn" data-a="chest" style="background:#b0652a;box-shadow:0 6px 0 #6b3a10">${g('פתח','פתחי')} את תיבת האוצר של היום!</button>`:''}
  ${newLv?`<div class="bubble" style="background:#dcfbe9;color:#0b5c33">שלב חדש נפתח: ${newLv[1]}</div>`:''}
  ${ups.length?`<b>קלפים ששודרגו</b><div class="deck" style="width:100%">${ups.map(x=>mini(x)).join('')}</div>`:''}
  <div class="row" style="justify-content:center"><button class="btn alt" data-a="${G.id==='review'?'home':'pack'}" data-id="${G.id}">חזרה</button><button class="btn" data-a="play" data-m="${G.mode}" data-id="${G.id}">עוד סיבוב</button></div></div>`;
  window.scrollTo(0,0);
 }
+const miss=k=>{S.miss[k]=(S.miss[k]||0)+1};
 const requeue=x=>{if(!x.re)G.items.push(Object.assign(x.slice(),{re:1}))};
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
@@ -374,20 +491,20 @@ document.addEventListener('click',e=>{
  if(a==='play')start(b.dataset.m,b.dataset.id);
  if(a==='say')say(b.dataset.t,!!b.dataset.slow);
  if(a==='flip'){const f=document.getElementById('fc');f.classList.toggle('on');document.getElementById('lb').style.visibility='visible';if(f.classList.contains('on'))tone([[520,.1]])}
- if(a==='knew'){up(G.items[G.i][0],1,2);G.ok++;gain(3);yay();G.i++;learn()}
- if(a==='again'){const x=G.items[G.i];S.seen[x[0]]=1;requeue(x);G.bad++;G.i++;save();learn()}
+ if(a==='knew'){up(G.items[G.i][0],1,2);hit();gain(3);yay();G.i++;learn()}
+ if(a==='again'){const x=G.items[G.i];miss(x[0]);S.seen[x[0]]=1;requeue(x);G.bad++;G.i++;save();learn()}
  if(a==='ans'){
   const all=[...document.querySelectorAll('.opt')];all.forEach(o=>o.disabled=true);
   const ok=b.dataset.k===G.ans;
-  if(ok){b.classList.add('good');G.ok++;up(G.ans,1);gain(5);yay()}
-  else{b.classList.add('badx');all.find(o=>o.dataset.k===G.ans).classList.add('good');G.bad++;up(G.ans,-1);nope();requeue(G.items[G.i])}
+  if(ok){b.classList.add('good');hit();up(G.ans,1);gain(5);yay()}
+  else{b.classList.add('badx');all.find(o=>o.dataset.k===G.ans).classList.add('good');G.bad++;miss(G.ans);up(G.ans,-1);nope();requeue(G.items[G.i])}
   say(G.ans);G.i++;setTimeout(quiz,ok?1100:1900)
  }
  if(a==='tile'){
   if(b.classList.contains('on')||b.classList.contains('done')||G.open.length>1)return;
   b.classList.add('on');const o=G.tiles[+b.dataset.i];if(o.p===0)say(o.k);G.open.push(b);
   if(G.open.length===2){G.moves++;const [p,q]=G.open,k1=G.tiles[+p.dataset.i].k,k2=G.tiles[+q.dataset.i].k;
-   if(k1===k2){setTimeout(()=>{p.classList.add('done');q.classList.add('done');G.open=[];G.done++;G.ok++;up(k1,1);gain(3);yay();say(k1);document.querySelector('.dots i').style.width=G.done/G.n*100+'%';if(G.done===G.n){G.bad=Math.max(0,G.moves-G.n-2);setTimeout(result,900)}},350)}
+   if(k1===k2){setTimeout(()=>{p.classList.add('done');q.classList.add('done');G.open=[];G.done++;hit();up(k1,1);gain(3);yay();say(k1);document.querySelector('.dots i').style.width=G.done/G.n*100+'%';if(G.done===G.n){G.bad=Math.max(0,G.moves-G.n-2);setTimeout(result,900)}},350)}
    else{setTimeout(()=>{p.classList.remove('on');q.classList.remove('on');G.open=[]},1000)}}
  }
  if(a==='let'){
@@ -399,16 +516,25 @@ document.addEventListener('click',e=>{
   S.coins-=2;hud();G.miss++;const c=G.word[G.pos];const btn=[...document.querySelectorAll('.let:not(.used)')].find(l=>l.dataset.c===c);if(btn)placeLetter(btn)
  }
  if(a==='mic')listen();
+ if(a==='chest')openChest();
+ if(a==='report')report();
+ if(a==='share'){const tx=reportText();if(navigator.share)navigator.share({title:'דוח התקדמות',text:tx}).catch(()=>{});else{navigator.clipboard?.writeText(tx).then(()=>toast('הדוח הועתק'),()=>toast('לא הצלחתי להעתיק'))}}
+ if(a==='copyrep'){navigator.clipboard?.writeText(reportText()).then(()=>toast('הדוח הועתק'),()=>toast('לא הצלחתי להעתיק'))}
+ if(a==='shop')shop();
+ if(a==='buy'){const it=ITEMS.find(x=>x.id===b.dataset.id);if(it&&S.coins>=it.p&&!S.owned.includes(it.id)){S.coins-=it.p;S.owned.push(it.id);S.wear[it.slot]=it.id;save();hud();fanfare();toast('פיפ קיבל '+it.he+'!');shop()}}
+ if(a==='wear'){const it=ITEMS.find(x=>x.id===b.dataset.id);if(it){S.wear[it.slot]=S.wear[it.slot]===it.id?'':it.id;save();shop()}}
  if(a==='skip'){G.bad++;G.i++;sayMode()}
  if(a==='vtest'){const v=voices()[+b.dataset.i];if(v){const keep=S.voice;S.voice=v.name;say('Hello! I am your English teacher. Dog, apple, thank you.');S.voice=keep}}
  if(a==='vpick'){const v=voices()[+b.dataset.i];if(v){S.voice=v.name;save();say('Great choice!');settings()}}
- if(a==='reset'){if(b.dataset.sure){const keep={voice:S.voice,rate:S.rate,name:S.name,en:S.en,g:S.g};S={coins:20,xp:0,lv:{},seen:{},goal:0,day:new Date().toDateString(),all:false,...keep};save();hud();toast('ההתקדמות אופסה');home()}else{b.dataset.sure=1;b.textContent='בטוחים? לחצו שוב לאיפוס'}}
+ if(a==='reset'){if(b.dataset.sure){const keep={voice:S.voice,rate:S.rate,name:S.name,en:S.en,g:S.g};S={coins:20,xp:0,lv:{},seen:{},goal:0,day:today(),all:false,days:{},owned:[],wear:{},chests:0,miss:{},...keep};save();hud();toast('ההתקדמות אופסה');home()}else{b.dataset.sure=1;b.textContent='בטוחים? לחצו שוב לאיפוס'}}
 });
 function boot(d){
  try{const old=JSON.parse(localStorage.getItem('kv1')||'null');if(old)Object.assign(S,{coins:old.coins||20,xp:old.xp||0,lv:old.lv||{},seen:old.seen||{}})}catch(e){}
  try{Object.assign(S,JSON.parse(localStorage.getItem('kv2')||'{}'))}catch(e){}
  if(d&&d.lv)Object.assign(S,d);
- const t=new Date().toDateString();if(S.day!==t){S.day=t;S.goal=0}
+ if(S.day===new Date().toDateString())S.day=today();
+ S.days=S.days||{};S.miss=S.miss||{};S.owned=S.owned||[];S.wear=S.wear||{};if(S.goal&&S.day===today()&&!S.days[S.day])S.days[S.day]=S.goal;
+ newDay();setInterval(()=>{if(S.day!==today()&&!G)home()},60000);
  hud();home();
 }
 window.claude?.hot?.snapshot?.(()=>S);
