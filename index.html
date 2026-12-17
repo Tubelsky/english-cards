@@ -251,7 +251,7 @@ function hit(){newDay();G.ok++;S.goal++;S.xp+=10;S.days[S.day]=S.goal;if(S.goal=
 const P=id=>id==='review'&&G?G.w:PACKS.find(p=>p.id===id);
 const L=k=>S.lv[k]||0;
 const tier=l=>l>=5?'gold':l>=3?'silver':l>=1?'bronze':'new';
-const pic=e=>e.startsWith('#')?`<span class="num">${e.slice(1)}</span>`:`<img src="img/${e}.webp" alt="" loading="lazy">`;
+const pic=e=>e.startsWith('#')?`<span class="num">${e.slice(1)}</span>`:`<img src="img/${e}.webp" alt="">`;
 function save(){try{localStorage.setItem('kv2',JSON.stringify(S))}catch(e){}}
 function hud(){const t=S.name?'הקלפים של '+S.name:'קלפי מילים';document.getElementById('ttl').textContent=t;document.title=t;document.getElementById('stk').textContent=streak();document.getElementById('coins').textContent=S.coins;document.getElementById('lv').textContent=1+Math.floor(S.xp/100)}
 
@@ -430,7 +430,7 @@ function spell(){
  G.word=x[0];G.pos=0;G.miss=0;const W=x[0].includes(' ');G.units=W?x[0].split(' '):x[0].split('');
  const ls=sh(G.units);
  app.innerHTML=bar(prog())+`<div class="stage"><div class="ask"><div class="big" style="width:120px">${pic(x[2])}</div><div class="heb" style="font-size:28px">${x[1]}</div>${spk(x[0])}</div>
- ${W?`<div class="hint">${g('סדר','סדרי')} את המילים לפי הסדר הנכון</div>`:''}<div class="slots">${G.units.map((c,i)=>`<div class="slot${W?' w':''}" id="s${i}"></div>`).join('')}</div>
+ ${W?`<div class="hint" style="color:#fff;font-size:17px;font-weight:600">${g('סדר','סדרי')} את המילים לפי הסדר הנכון</div>`:''}<div class="slots">${G.units.map((c,i)=>`<div class="slot${W?' w':''}" id="s${i}"></div>`).join('')}</div>
  <div class="letters">${ls.map(c=>`<button class="let en${W?' w':''}" data-a="let" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <button class="btn alt" data-a="hint">רמז (2 מטבעות)</button></div>`;
  setTimeout(()=>say(x[0]),300);
