@@ -111,6 +111,11 @@ h3{font-size:20px;margin:0 0 4px}
 .tile.done .b{background:#dcfbe9;color:#0b5c33}
 .slots{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:ltr}
 .slot{width:46px;height:56px;border-radius:12px;background:var(--soft);border-bottom:5px solid var(--mute);display:grid;place-items:center;font:700 30px Fredoka,sans-serif}
+.slot.w{width:auto;min-width:64px;padding:0 10px;font-size:22px}
+.let.w{width:auto;padding:0 14px;font-size:22px}
+.word.long{font-size:clamp(22px,6vw,30px)}
+.opt.txt{font-size:clamp(17px,4.5vw,22px);line-height:1.25}
+.tile .b.sm{font-size:clamp(12px,3.2vw,15px)}
 .slot.f{background:#dcfbe9;border-color:var(--ok);color:#0b5c33;animation:pop .3s}
 .letters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;direction:ltr;width:min(100%,560px)}
 .let{width:56px;height:60px;border-radius:14px;background:var(--card);font:700 30px Fredoka,sans-serif;box-shadow:0 6px 0 rgba(0,0,0,.18)}
@@ -223,7 +228,8 @@ const MI={
  say:`<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="24" fill="#e8334a"/><rect x="23" y="12" width="10" height="20" rx="5" fill="#fff"/><path d="M17 27a11 11 0 0 0 22 0M28 38v6" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
 };
 const PACKS=window.PACKS||[];
-const LEVELS=[[1,'שלב 1: צעדים ראשונים'],[2,'שלב 2: מגלים עוד'],[3,'שלב 3: אלופי מילים']];
+const LEVELS=[[4,'כיתה ה׳, שלב א',0],[5,'כיתה ה׳, שלב ב',4],[1,'חזרה: צעדים ראשונים',0,1],[2,'חזרה: מגלים עוד',0,1],[3,'חזרה: אלופי מילים',0,1]];
+const REQ=n=>(LEVELS.find(l=>l[0]===n)||[])[2]||0;
 const MODES=[
  ['learn','הכירו את הקלפים','הופכים קלף, שומעים איך אומרים, ומגלים מה זה בעברית'],
  ['quiz','שמעו ובחרו','מקשיבים למילה ובוחרים את התמונה, או להפך'],
@@ -265,7 +271,7 @@ const mini=(w,lock)=>`<div class="mini ${tier(L(w[0]))}${lock?' locked':''}">${p
 /* ---------- progression ---------- */
 const lvWords=n=>PACKS.filter(p=>p.lv===n).flatMap(p=>p.w);
 const lvDone=n=>{const w=lvWords(n);return w.filter(x=>L(x[0])>=1).length/w.length};
-const lvOpen=n=>S.all||n===1||lvDone(n-1)>=UNLOCK;
+const lvOpen=n=>S.all||!REQ(n)||lvDone(REQ(n))>=UNLOCK;
 function weak(n){return sh(PACKS.filter(p=>lvOpen(p.lv)).flatMap(p=>p.w).filter(x=>S.seen[x[0]])).sort((a,b)=>L(a[0])-L(b[0])).slice(0,n)}
 
 /* ---------- screens ---------- */
@@ -277,9 +283,9 @@ function home(){
  const rv=weak(10);
  app.innerHTML=`<section class="hero">${OWLX()}<div class="bubble">${msg}<small>משימה יומית: ${Math.min(S.goal,GOAL)} מתוך ${GOAL} תשובות נכונות, ובסוף תיבת אוצר</small><div class="goal"><i style="width:${pct}%"></i></div>${week()}<small>${nm?`עוד ${nm-sk} ${nm-sk===1?'יום':'ימים'} ברצף, ומקבלים מתנה לפיפ`:''}</small></div></section>
  ${rv.length>=4?`<button class="review" data-a="play" data-m="quiz" data-id="review">${pic(rv[0][2])}<div><b>חזרה יומית</b>10 מילים שכדאי לחזק, מכל החבילות</div><span class="btn small">יאללה</span></button>`:''}
- ${LEVELS.map(([n,name])=>{const open=lvOpen(n),ps=PACKS.filter(p=>p.lv===n);const need=n>1&&!open?Math.ceil(lvWords(n-1).length*UNLOCK)-lvWords(n-1).filter(x=>L(x[0])>=1).length:0;
+ ${LEVELS.map(([n,name,rq,rev])=>{const open=lvOpen(n),ps=PACKS.filter(p=>p.lv===n);const need=rq&&!open?Math.ceil(lvWords(rq).length*UNLOCK)-lvWords(rq).filter(x=>L(x[0])>=1).length:0;
   return `<div class="lvhead"><h2>${name}</h2><span>${ps.reduce((a,p)=>a+p.w.length,0)} מילים</span></div>
-  ${!open?`<div class="lockmsg">השלב נפתח אחרי שעונים נכון על עוד ${need} מילים משלב ${n-1}</div>`:''}
+  ${!open?`<div class="lockmsg">השלב נפתח אחרי שעונים נכון על עוד ${need} מילים מ${LEVELS.find(l=>l[0]===rq)[1]}</div>`:''}
   <div class="packs">${ps.map(p=>{const s=p.w.filter(x=>L(x[0])>=3).length;return `<button class="pack${open?'':' locked'}" style="--c:${p.c}" ${open?`data-a="pack" data-id="${p.id}"`:'aria-disabled="true"'}><div class="pics">${p.w.slice(0,3).map(x=>pic(x[2])).join('')}</div><b>${p.he}</b><div class="bar"><i style="width:${s/p.w.length*100}%"></i></div><span>${s} מתוך ${p.w.length} קלפי כסף וזהב</span></button>`}).join('')}</div>`}).join('')}
  <h2>החנות של פיפ</h2>
  <div class="panel" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><b style="font-size:20px">${g('קנה','קני')} לפיפ כובעים ובגדים</b><div class="hint" style="text-align:start">יש לך ${S.coins} מטבעות. ${S.owned.length} מתוך ${ITEMS.length} פריטים נאספו</div></div><button class="btn" data-a="shop">לחנות</button></div></div>
@@ -293,7 +299,7 @@ function stats(){
  const d=new Date(),days=[];for(let i=13;i>=0;i--){const x=new Date(d);x.setDate(d.getDate()-i);days.push([x,S.days[dk(x)]||0])}
  let a30=0,c30=0;for(let i=0;i<30;i++){const x=new Date(d);x.setDate(d.getDate()-i);const v=S.days[dk(x)]||0;if(v)a30++;c30+=v}
  const weakW=all.filter(x=>S.seen[x[0]]).map(x=>[x,(S.miss[x[0]]||0)*2-L(x[0])]).filter(z=>S.miss[z[0][0]]).sort((a,b)=>b[1]-a[1]).slice(0,10).map(z=>z[0]);
- const lvl=LEVELS.filter(l=>lvOpen(l[0])).pop();
+ const lvl=LEVELS.filter(l=>!l[3]&&lvOpen(l[0])).pop();
  return {all,learned:n(1),silver:n(3),gold:n(5),seen:Object.keys(S.seen).length,days,a30,c30,weakW,lvl,sk:streak()}
 }
 function report(){
@@ -385,7 +391,7 @@ function start(mode,id){
  if(mode==='learn'){G.items=pick(p.w,6);learn()}
  if(mode==='quiz'){G.items=id==='review'?p.w.slice():pick(p.w,8);quiz()}
  if(mode==='memo'){G.items=pick(p.w,6);memo()}
- if(mode==='spell'){G.items=pick(p.w,5,x=>!x[0].includes(' '));spell()}
+ if(mode==='spell'){G.items=pick(p.w,5);spell()}
  if(mode==='say'){G.items=pick(p.w,6);sayMode()}
 }
 function bar(p){return `<div class="gbar"><button class="x" data-a="${G.id==='review'?'home':'pack'}" data-id="${G.id}" aria-label="יציאה">×</button><div class="dots"><i style="width:${p*100}%"></i></div><div class="pill"><span class="coin"></span>+${G.coins}</div></div>`}
@@ -394,48 +400,54 @@ const prog=()=>G.i/G.items.length;
 function learn(){
  const x=G.items[G.i];if(!x)return result();
  app.innerHTML=bar(prog())+`<div class="stage"><div class="flip" id="fc"><div class="in" data-a="flip">
- <div class="face ${tier(L(x[0]))}"><div class="big">${pic(x[2])}</div><div class="word en">${x[0]}</div><div class="hint">${g('לחץ','לחצי')} על הקלף כדי לגלות</div></div>
+ <div class="face ${tier(L(x[0]))}"><div class="big">${pic(x[2])}</div><div class="word en${x[0].length>12?' long':''}">${x[0]}</div><div class="hint">${g('לחץ','לחצי')} על הקלף כדי לגלות</div></div>
  <div class="face back ${tier(L(x[0]))}"><div class="big">${pic(x[2])}</div><div class="heb">${x[1]}</div><div class="word en" style="font-size:28px">${x[0]}</div></div></div></div>
  ${spk(x[0])}<div class="row" id="lb" style="visibility:hidden"><button class="btn alt" data-a="again">עוד לא</button><button class="btn ok" data-a="knew">ידעתי!</button></div></div>`;
  setTimeout(()=>say(x[0]),250);
 }
 function quiz(){
  const x=G.items[G.i];if(!x)return result();
- const type=G.i%2;const pool=G.id==='review'?PACKS.flatMap(p=>p.w):G.w.w;
+ const type=G.i%2;let pool=G.id==='review'?PACKS.flatMap(p=>p.w):G.w.w;
+ if(G.id==='review')pool=pool.filter(y=>!!y[3]===!!x[3]);
  const opts=sh([x,...sh(pool.filter(y=>y[0]!==x[0])).slice(0,3)]);
  G.ans=x[0];
+ if(x[3]){
+  const ask=type===0?`<div class="ask"><b>מה ${g('שמעת','שמעת')}? ${g('בחר','בחרי')} את הפירוש בעברית</b>${spk(x[0])}</div>`:`<div class="ask"><div class="big" style="width:90px">${pic(x[2])}</div><div class="heb" style="font-size:28px">${x[1]}</div><b>איך אומרים את זה באנגלית?</b></div>`;
+  app.innerHTML=bar(prog())+`<div class="stage">${ask}<div class="opts">${opts.map(o=>`<button class="opt txt ${type===0?'':'en'}" data-a="ans" data-k="${esc(o[0])}">${esc(type===0?o[1]:o[0])}</button>`).join('')}</div></div>`;
+  if(type===0)setTimeout(()=>say(x[0]),300);return;
+ }
  const ask=type===0?`<div class="ask"><b>מה ${g('שמעת','שמעת')}? ${g('בחר','בחרי')} את התמונה</b>${spk(x[0])}</div>`:`<div class="ask"><div class="big">${pic(x[2])}</div><b>איך אומרים את זה באנגלית?</b></div>`;
  app.innerHTML=bar(prog())+`<div class="stage">${ask}<div class="opts">${opts.map(o=>`<button class="opt ${type===0?'':'en'}" data-a="ans" data-k="${o[0]}">${type===0?pic(o[2]):o[0]}</button>`).join('')}</div></div>`;
  if(type===0)setTimeout(()=>say(x[0]),300);
 }
 function memo(){
- const t=sh(G.items.flatMap(x=>[{k:x[0],p:1,v:x[2]},{k:x[0],p:0,v:x[0]}]));
+ const t=sh(G.items.flatMap(x=>[x[3]?{k:x[0],p:2,v:x[1]}:{k:x[0],p:1,v:x[2]},{k:x[0],p:0,v:x[0]}]));
  G.tiles=t;G.open=[];G.done=0;G.moves=0;G.n=G.items.length;
- app.innerHTML=bar(0)+`<div class="stage"><div class="ask"><b>${g('מצא','מצאי')} זוגות: מילה באנגלית והתמונה שלה</b></div><div class="mem">${t.map((o,i)=>`<button class="tile" data-a="tile" data-i="${i}" aria-label="קלף"><div class="in"><div class="f"></div><div class="b ${o.p?'':'en'}">${o.p?pic(o.v):o.v}</div></div></button>`).join('')}</div></div>`;
+ app.innerHTML=bar(0)+`<div class="stage"><div class="ask"><b>${g('מצא','מצאי')} זוגות: ${G.items.some(x=>x[3])?'אנגלית ועברית':'מילה באנגלית והתמונה שלה'}</b></div><div class="mem">${t.map((o,i)=>`<button class="tile" data-a="tile" data-i="${i}" aria-label="קלף"><div class="in"><div class="f"></div><div class="b ${o.p===0?'en':''}${o.v.length>12?' sm':''}">${o.p===1?pic(o.v):esc(o.v)}</div></div></button>`).join('')}</div></div>`;
 }
 function spell(){
  const x=G.items[G.i];if(!x)return result();
- G.word=x[0];G.pos=0;G.miss=0;
- const ls=sh(x[0].split(''));
+ G.word=x[0];G.pos=0;G.miss=0;const W=x[0].includes(' ');G.units=W?x[0].split(' '):x[0].split('');
+ const ls=sh(G.units);
  app.innerHTML=bar(prog())+`<div class="stage"><div class="ask"><div class="big" style="width:120px">${pic(x[2])}</div><div class="heb" style="font-size:28px">${x[1]}</div>${spk(x[0])}</div>
- <div class="slots">${x[0].split('').map((c,i)=>`<div class="slot" id="s${i}"></div>`).join('')}</div>
- <div class="letters">${ls.map(c=>`<button class="let en" data-a="let" data-c="${c}">${c}</button>`).join('')}</div>
+ ${W?`<div class="hint">${g('סדר','סדרי')} את המילים לפי הסדר הנכון</div>`:''}<div class="slots">${G.units.map((c,i)=>`<div class="slot${W?' w':''}" id="s${i}"></div>`).join('')}</div>
+ <div class="letters">${ls.map(c=>`<button class="let en${W?' w':''}" data-a="let" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
  <button class="btn alt" data-a="hint">רמז (2 מטבעות)</button></div>`;
  setTimeout(()=>say(x[0]),300);
 }
 function placeLetter(btn){
- const s=document.getElementById('s'+G.pos);s.textContent=G.word[G.pos];s.className='slot f';btn.classList.add('used');G.pos++;
- if(G.pos>=G.word.length){const ok=G.miss<2;ok?hit():(G.bad++,miss(G.word));up(G.word,ok?1:0);gain(8);yay();say(G.word);G.i++;setTimeout(spell,1300)}
+ const s=document.getElementById('s'+G.pos);s.textContent=G.units[G.pos];s.className=s.className+' f';btn.classList.add('used');G.pos++;
+ if(G.pos>=G.units.length){const ok=G.miss<2;ok?hit():(G.bad++,miss(G.word));up(G.word,ok?1:0);gain(8);yay();say(G.word);G.i++;setTimeout(spell,1300)}
 }
 /* say-it-aloud */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const SOUND={one:['1','won'],two:['2','to','too'],three:['3'],four:['4','for'],five:['5'],six:['6'],seven:['7'],eight:['8','ate'],nine:['9'],ten:['10'],eye:['i','aye'],no:['know'],sea:['see'],read:['red','reed'],red:['read'],hour:['our'],week:['weak'],ear:['year'],flower:['flour'],hello:['hi hello'],bye:['buy'],buy:['by','bye'],sun:['son'],pen:['pin','ben'],bed:['bad','bet'],hat:['hot'],cat:['kat'],tea:['t']};
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
-function heard(alts,word){const t=norm(word),ok=[t,...(SOUND[t]||[])];return alts.map(norm).some(a=>ok.some(o=>a===o||(' '+a+' ').includes(' '+o+' '))||(t.length>3&&lev(a,t)<=(t.length>6?2:1)))}
+function heard(alts,word){const t=norm(word),ok=[t,...(SOUND[t]||[])];if(t.includes(' ')){const tw=t.split(' ');return alts.map(norm).some(a=>{const aw=a.split(' ');const hitc=tw.filter(w=>aw.some(v=>v===w||(w.length>3&&lev(v,w)<=1))).length;return hitc>=Math.ceil(tw.length*.75)})}return alts.map(norm).some(a=>ok.some(o=>a===o||(' '+a+' ').includes(' '+o+' '))||(t.length>3&&lev(a,t)<=(t.length>6?2:1)))}
 function sayMode(){
  const x=G.items[G.i];if(!x)return result();G.tries=0;
- app.innerHTML=bar(prog())+`<div class="stage"><div class="ask"><div class="big">${pic(x[2])}</div><div class="word en">${x[0]}</div><div class="hint">${x[1]}</div>${spk(x[0])}</div>
+ app.innerHTML=bar(prog())+`<div class="stage"><div class="ask"><div class="big">${pic(x[2])}</div><div class="word en${x[0].length>12?' long':''}">${x[0]}</div><div class="hint">${x[1]}</div>${spk(x[0])}</div>
  <button class="mic" id="mic" data-a="mic" aria-label="לחצו ודברו">${MICI}</button>
  <div class="status" id="st">${g('הקשב, ואז לחץ על המיקרופון ואמור','הקשיבי, ואז לחצי על המיקרופון ואמרי')} את המילה</div>
  <button class="btn alt small" data-a="skip">${g('דלג','דלגי')}</button></div>`;
@@ -508,12 +520,12 @@ document.addEventListener('click',e=>{
    else{setTimeout(()=>{p.classList.remove('on');q.classList.remove('on');G.open=[]},1000)}}
  }
  if(a==='let'){
-  if(b.dataset.c===G.word[G.pos])placeLetter(b);
+  if(b.dataset.c===G.units[G.pos])placeLetter(b);
   else{G.miss++;nope();b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}
  }
  if(a==='hint'){
   if(S.coins<2){toast('אין מספיק מטבעות לרמז');return}
-  S.coins-=2;hud();G.miss++;const c=G.word[G.pos];const btn=[...document.querySelectorAll('.let:not(.used)')].find(l=>l.dataset.c===c);if(btn)placeLetter(btn)
+  S.coins-=2;hud();G.miss++;const c=G.units[G.pos];const btn=[...document.querySelectorAll('.let:not(.used)')].find(l=>l.dataset.c===c);if(btn)placeLetter(btn)
  }
  if(a==='mic')listen();
  if(a==='chest')openChest();
