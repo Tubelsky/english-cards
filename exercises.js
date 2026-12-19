@@ -11,6 +11,11 @@ window.EXERCISES=[
   'On Saturday, we go to the beach. Max loves the sea. He swims with my dad. I think Max is the best dog in the world.'
  ],
  parts:[
+  {type:'vocab',title:'Words from the story',he:'כרטיסיות מילים',sub:'שמע את המילה ובחר את התרגום הנכון.',items:[
+   ['live','לגור'],['little','קטן'],['big','גדול'],['brown','חום'],['ears','אוזניים'],['tail','זנב'],['short','קצר'],
+   ['every morning','כל בוקר'],['food','אוכל'],['after school','אחרי בית הספר'],['ball','כדור'],['beach','חוף ים'],
+   ['sea','ים'],['swims','שוחה'],['the best','הכי טוב'],['world','עולם']
+  ]},
   {type:'open',title:'A. Answer the questions',he:'חלק א: ענה על השאלות',sub:'כתוב תשובה קצרה באנגלית.',items:[
    {q:'How old is Noa?',he:'בת כמה נועה?',a:'She is ten.',need:[['ten','10']]},
    {q:'Where does Noa live?',he:'איפה נועה גרה?',a:'In Haifa.',need:[['haifa']]},

@@ -60,6 +60,15 @@ input[type=text]{width:100%;min-height:48px;font-size:18px;padding:8px 14px;bord
 #score{text-align:center;display:none;gap:10px;justify-items:center;margin-top:14px}
 #score.on{display:grid}
 #score .big{font:800 56px/1 Fredoka,Rubik,sans-serif;color:var(--acc)}
+.vbar{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:14px}.vbar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.vq{display:flex;gap:14px;align-items:center;justify-content:center;margin:6px 0 16px;direction:ltr}
+.spk{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 5px 0 #c2550a}
+.vw{font-size:clamp(30px,8vw,40px)}
+.vopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vo{min-height:64px;border-radius:18px;background:var(--soft);border:3px solid var(--line);font-size:20px;font-weight:700;padding:8px}
+.vo.good{border-color:var(--ok);background:#dcfbe9;color:#0b5c33}.vo.badx{border-color:var(--bad);background:#ffe1e5;color:#8a1022}
+.prize{display:grid;justify-items:center;gap:4px;background:#fff3c4;color:#3a2a00;border-radius:22px;padding:16px 24px;border:3px solid #ffc928}
+.prize span{font-size:64px;line-height:1}.prize b{font-size:24px}
 .conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:8;pointer-events:none;animation:fall linear forwards}
 .toast{position:fixed;inset-inline:0;top:16px;margin:auto;width:max-content;max-width:90vw;background:var(--ok);color:#fff;font-weight:800;padding:12px 22px;border-radius:18px;z-index:9}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
@@ -69,10 +78,11 @@ input[type=text]{width:100%;min-height:48px;font-size:18px;padding:8px 14px;bord
 </head>
 <body>
 <main id="app"><p style="color:#fff">טוען…</p></main>
-<script src="exercises.js?v=1"></script>
+<script src="exercises.js?v=2"></script>
 <script>
 {
-const NAME='ניקי';
+const NAME='ניקי',PRIZE=90;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const DOG=`<svg viewBox="0 0 140 130" aria-hidden="true"><ellipse cx="70" cy="122" rx="46" ry="6" fill="rgba(0,0,0,.18)"/><path d="M30 70 Q30 30 70 30 Q110 30 110 70 Q110 112 70 114 Q30 112 30 70Z" fill="#b26b34"/><path d="M34 44 Q14 50 18 92 Q30 98 38 76Z" fill="#7a4520"/><path d="M106 44 Q126 50 122 92 Q110 98 102 76Z" fill="#7a4520"/><ellipse cx="70" cy="88" rx="24" ry="18" fill="#e6b989"/><circle cx="55" cy="64" r="7" fill="#14213d"/><circle cx="85" cy="64" r="7" fill="#14213d"/><circle cx="57" cy="62" r="2.4" fill="#fff"/><circle cx="87" cy="62" r="2.4" fill="#fff"/><ellipse cx="70" cy="80" rx="9" ry="6" fill="#14213d"/><path d="M70 86 v6 M60 94 Q70 102 80 94" stroke="#14213d" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M66 96 Q70 108 74 96Z" fill="#ff6b81"/><path d="M42 106 Q70 118 98 106" stroke="#e8334a" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="70" cy="114" r="5" fill="#ffc928"/></svg>`;
 const EX=window.EXERCISES||[];
 const app=document.getElementById('app');
@@ -88,37 +98,55 @@ let cur=null,st=null;
 
 function home(){
  cur=null;document.title='תרגילים באנגלית';window.scrollTo(0,0);
- const n=EX.filter(x=>DB.done[x.id]).length;
+ const n=EX.filter(x=>DB.done[x.id]).length;const lx=EX.find(e=>e.id===DB.last&&!DB.done[e.id]);
  app.innerHTML=`<header>${DOG}<div><h1>התרגילים של ${NAME}</h1><p>אנגלית לכיתה ה׳. ${n} מתוך ${EX.length} תרגילים הושלמו.</p></div></header>
- <div class="list">${EX.map((x,i)=>{const d=DB.done[x.id];return `<a class="ex${d?' done':''}" href="#${esc(x.id)}"><span class="num">${d?'✓':i+1}</span><span><b class="en" style="text-align:start">${esc(x.title)}</b><small>${esc(x.he)}</small></span><span class="tag">${d?`הושלם ${d.best}/${d.tot}`:'עוד לא נפתר'}</span></a>`}).join('')}</div>
- <section class="card"><h2>מעקב להורים</h2><p class="sub">תרגיל נחשב שהושלם אחרי שבודקים אותו עם כל התשובות מלאות. כאן רואים מתי כל תרגיל הושלם ומה הציון הכי טוב.</p>
- <div style="display:grid;gap:6px;margin-bottom:14px">${EX.map(x=>{const d=DB.done[x.id];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--soft);padding-bottom:6px"><span class="en">${esc(x.title)}</span><span class="ans">${d?`הושלם ${fmt(d.first)} · ציון הכי טוב ${d.best}/${d.tot} · ${d.tries} ${d.tries===1?'בדיקה':'בדיקות'}`:'לא הושלם'}</span></div>`}).join('')}</div>
+ ${lx?`<a class="ex" href="#${esc(lx.id)}" style="background:#ffc928;color:#3a2a00"><span class="num" style="background:#fff;color:#c2550a">▶</span><span><b>להמשיך מאיפה שעצרת</b><small style="color:#5a4300">${esc(lx.title)}</small></span></a>`:''}
+ <div class="list">${EX.map((x,i)=>{const d=DB.done[x.id];return `<a class="ex${d?' done':''}" href="#${esc(x.id)}"><span class="num">${d?'✓':i+1}</span><span><b class="en" style="text-align:start">${esc(x.title)}</b><small>${esc(x.he)}</small></span><span class="tag">${d?`ציון ${d.grade}${d.prize?' · 🏆':''}`:DB.ans[x.id]&&Object.keys(DB.ans[x.id]).length?'בתהליך':'עוד לא נפתר'}</span></a>`}).join('')}</div>
+ <section class="card"><h2>מעקב להורים</h2><p class="sub">התרגיל נגמר כשניקי עונה על כל הכרטיסיות והשאלות ולוחץ "בדוק". הציון נקבע בבדיקה הראשונה (מ־0 עד 100). ציון ${PRIZE} ומעלה מזכה בפרס 🏆.</p>
+ <div style="display:grid;gap:6px;margin-bottom:14px">${EX.map(x=>{const d=DB.done[x.id];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--soft);padding-bottom:6px"><span class="en">${esc(x.title)}</span><span class="ans">${d?`<b style="color:var(--ink)">ציון ${d.grade}</b>${d.prize?' · זכה בפרס 🏆':''} · הושלם ${fmt(d.first)}${d.bestGrade>d.grade?` · אחרי תיקונים ${d.bestGrade}`:''}`:'לא הושלם'}</span></div>`}).join('')}</div>
  <div class="row"><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(summary())}">שליחת סיכום בוואטסאפ</a><button class="btn alt" data-a="copy">העתקת סיכום</button></div></section>`;
 }
-function summary(){return `התרגילים באנגלית של ${NAME}:\n`+EX.map(x=>{const d=DB.done[x.id];return `• ${x.title}: `+(d?`הושלם ${fmt(d.first)}, ציון ${d.best}/${d.tot}`:'עוד לא הושלם')}).join('\n')}
+function summary(){return `התרגילים באנגלית של ${NAME}:\n`+EX.map(x=>{const d=DB.done[x.id];return `• ${x.title}: `+(d?`ציון ${d.grade}${d.prize?' 🏆 פרס':''}, הושלם ${fmt(d.first)}`:'עוד לא הושלם')}).join('\n')}
 
 function exercise(x){
- cur=x;document.title=x.title;window.scrollTo(0,0);
+ cur=x;document.title=x.title;DB.last=x.id;DB.lastDay=today();save();
  st=DB.ans[x.id]=DB.ans[x.id]||{};
  const heBtn=h=>`<button class="he" data-he="${esc(h)}">בעברית</button>`;
- const part=(p,pi)=>`<section class="card"><h2>${esc(p.he)}</h2><p class="sub">${esc(p.sub||'')} אפשר ללחוץ על "בעברית" כדי לראות שאלה בעברית.</p>${p.items.map((it,i)=>{const id=`q${pi}_${i}`,v=st[id];
+ const part=(p,pi)=>p.type==='vocab'?`<section class="card" id="v${pi}"></section>`:`<section class="card"><h2>${esc(p.he)}</h2><p class="sub">${esc(p.sub||'')} אפשר ללחוץ על "בעברית" כדי לראות שאלה בעברית.</p>${p.items.map((it,i)=>{const id=`q${pi}_${i}`,v=st[id];
   const head=`<div class="qt"><b class="en">${i+1}. ${esc(it.q)}</b>${heBtn(it.he)}</div>`;
+  if(p.type==='vocab')return '';
   if(p.type==='open')return `<div class="q" id="${id}">${head}<input type="text" class="en" data-k="${id}" autocomplete="off" spellcheck="false" value="${esc(v||'')}" aria-label="${esc(it.q)}"><div class="fb"></div></div>`;
   if(p.type==='tf')return `<div class="q" id="${id}">${head}<div class="tf en">${[['1','True'],['0','False']].map(([k,l])=>`<button data-tf="${id}" data-v="${k}" aria-pressed="${v!==undefined&&String(+v)===k}">${l}</button>`).join('')}</div><div class="fb"></div></div>`;
   if(p.type==='find')return `<div class="q" id="${id}">${head}<div class="${it.n>1?'two':''}">${Array.from({length:it.n},(_,j)=>`<input type="text" class="en" data-k="${id}" data-j="${j}" autocomplete="off" spellcheck="false" value="${esc((v||[])[j]||'')}" aria-label="${esc(it.q)} ${j+1}">`).join('')}</div><div class="fb"></div></div>`;
  }).join('')}</section>`;
  const d=DB.done[x.id];
  app.innerHTML=`<div class="row" style="color:#fff"><a class="back" href="#" aria-label="חזרה לרשימה">›</a><h1 style="margin:0;font-size:clamp(26px,5vw,36px)">תרגיל קריאה</h1>${d?`<span class="tag" style="background:#dcfbe9;color:#0b5c33">הושלם ${d.best}/${d.tot}</span>`:''}</div>
- <section class="card story"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="sub" style="margin:0">קרא את הסיפור</span><div class="row"><button class="btn" data-a="read">הקרא לי את הסיפור</button><button class="btn alt" data-a="slow">לאט</button></div></div>
+ <section class="card story"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="sub" style="margin:0">קרא את הסיפור</span><div class="row"><button class="btn" data-a="read">הקרא לי את הסיפור</button><button class="btn alt" data-a="slow">לאט</button><button class="btn alt" data-a="stop" style="background:var(--bad);color:#fff;box-shadow:0 5px 0 #a31428">עצור ■</button></div></div>
  <div class="en"><h2>${esc(x.title)}</h2>${x.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div></section>
  ${x.parts.map(part).join('')}
  <section class="card"><div class="row" style="justify-content:center"><button class="btn ok" data-a="check">בדוק את התשובות</button><button class="btn alt" data-a="show">הצג את התשובות הנכונות</button><button class="btn alt" data-a="reset">התחל מחדש</button></div>
- <div id="score"><div class="big" id="pts"></div><b id="msg" style="font-size:20px"></b><div class="ans" id="note"></div><a class="btn alt" href="#">חזרה לרשימת התרגילים</a></div></section>`;
+ <div id="score"><div class="big" id="pts"></div><div id="prize"></div><b id="msg" style="font-size:20px"></b><div class="ans" id="note"></div><a class="btn alt" href="#">חזרה לרשימת התרגילים</a></div></section>`;
+ x.parts.forEach((p,pi)=>p.type==='vocab'&&vocab(pi));
+ requestAnimationFrame(()=>window.scrollTo(0,(DB.pos||{})[x.id]||0));
+}
+function vocab(pi){
+ const p=cur.parts[pi],box=document.getElementById('v'+pi);if(!box)return;
+ const v=st['v'+pi]=st['v'+pi]||{i:0,first:{}};const n=p.items.length;
+ if(v.i>=n){const c=Object.values(v.first).filter(Boolean).length;
+  box.innerHTML=`<h2>${esc(p.he)}</h2><p class="sub">סיימת את כל הכרטיסיות! ${c} מתוך ${n} נכונות בניסיון הראשון.</p><button class="btn alt" data-a="vagain" data-p="${pi}">לתרגל שוב (לא משנה את הציון)</button>`;return}
+ const it=p.items[v.i],others=p.items.filter(o=>o!==it).sort(()=>Math.random()-.5).slice(0,3);
+ const opts=[it,...others].sort(()=>Math.random()-.5);
+ box.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${esc(p.he)}</h2><span class="tag">${v.i+1} / ${n}</span></div><p class="sub">${esc(p.sub||'')}</p>
+ <div class="vbar"><i style="width:${v.i/n*100}%"></i></div>
+ <div class="vq"><button class="spk" data-a="vsay" data-t="${esc(it[0])}" aria-label="השמעה"><svg viewBox="0 0 24 24" width="32" height="32" fill="#fff"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><b class="en vw">${esc(it[0])}</b></div>
+ <div class="vopts">${opts.map(o=>`<button class="vo" data-a="vans" data-p="${pi}" data-k="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
+ setTimeout(()=>speak(it[0],.8),250);
 }
 function mark(id,ok,text){const q=document.getElementById(id);q.classList.toggle('good',ok);q.classList.toggle('bad',!ok);q.querySelector('.fb').textContent=text}
 function check(show){
  const x=cur;let pts=0,tot=0,empty=0;
- x.parts.forEach((p,pi)=>p.items.forEach((it,i)=>{const id=`q${pi}_${i}`,v=st[id];
+ x.parts.forEach((p,pi)=>{if(p.type==='vocab'){const v=st['v'+pi]||{i:0,first:{}};tot+=p.items.length;pts+=Object.values(v.first).filter(Boolean).length;empty+=p.items.length-Math.min(v.i,p.items.length);}});
+ x.parts.forEach((p,pi)=>p.type!=='vocab'&&p.items.forEach((it,i)=>{const id=`q${pi}_${i}`,v=st[id];
   if(p.type==='open'){tot++;const w=words(v);if(!w.length)empty++;const ok=w.length>0&&it.need.every(g=>g.some(k=>w.includes(norm(k))));if(ok)pts++;
    mark(id,ok,ok?'נכון!':show?'תשובה נכונה: '+it.a:w.length?'לא בדיוק. חפש שוב בסיפור.':'עוד לא כתבת תשובה.')}
   if(p.type==='tf'){tot++;if(v===undefined)empty++;const ok=v!==undefined&&!!v===it.a;if(ok)pts++;
@@ -129,18 +157,19 @@ function check(show){
    mark(id,ok,ok?'נכון!':show?'תשובה נכונה: '+it.a:good?'חצי נכון! חסרה עוד מילה.':vals.length?'לא בדיוק. חפש שוב בסיפור.':'עוד לא כתבת.')}
  }));
  document.getElementById('score').classList.add('on');
- document.getElementById('pts').textContent=pts+' / '+tot;
- const r=pts/tot;
+ const r=pts/tot,grade=Math.round(r*100);
+ document.getElementById('pts').textContent='ציון '+grade;
  document.getElementById('msg').textContent=r===1?`מושלם, ${NAME}! כל הכבוד!`:r>=.8?`יופי של עבודה, ${NAME}!`:r>=.5?'יפה! תקן את מה שבאדום ונסה שוב.':'נסה לקרוא שוב את הסיפור ולתקן.';
  let note='תשובות שסומנו באדום אפשר לתקן ולבדוק שוב.';
  if(!show){
-  if(empty)note=`יש עוד ${empty} תשובות ריקות. התרגיל ייחשב כהושלם אחרי שממלאים הכל ובודקים.`;
+  if(empty)note=`יש עוד ${empty} כרטיסיות או תשובות שלא נענו. הציון ייקבע אחרי שעונים על הכל ובודקים.`;
   else{const d=DB.done[x.id];const now=Date.now();
-   if(!d){DB.done[x.id]={first:now,last:now,best:pts,tot,tries:1};toast('התרגיל הושלם ונשמר!')}
-   else{d.last=now;d.tries++;d.best=Math.max(d.best,pts);d.tot=tot}
-   save();if(r===1)confetti()}
+   if(!d){DB.done[x.id]={first:now,last:now,grade,bestGrade:grade,prize:grade>=PRIZE,tries:1};toast('התרגיל הושלם! הציון נשמר')}
+   else{d.last=now;d.tries++;d.bestGrade=Math.max(d.bestGrade||0,grade)}
+   save();if(grade>=PRIZE)confetti();note=DB.done[x.id].grade!==grade?`הציון שנשמר הוא מהבדיקה הראשונה: ${DB.done[x.id].grade}. אפשר לתקן כדי ללמוד.`:'אפשר לתקן את מה שבאדום כדי ללמוד, אבל הציון כבר נשמר.'}
  }
  document.getElementById('note').textContent=note;
+ const dd=DB.done[x.id];document.getElementById('prize').innerHTML=dd&&dd.prize&&!show?`<div class="prize"><span>🏆</span><b>זכית בפרס, ${NAME}!</b><small>קיבלת ${dd.grade}. תראה לאבא את המסך הזה.</small></div>`:dd&&!show&&!empty?`<div class="ans">ציון ${PRIZE} ומעלה מזכה בפרס. בתרגיל הבא!</div>`:'';
 }
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff7a1a','#ffc21a','#12a85c','#2f6dff','#e8334a','#7b5cff'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%6];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
@@ -152,12 +181,19 @@ document.addEventListener('click',e=>{
  if(b.dataset.he!==undefined){const q=b.closest('.q');let t=q.querySelector('.tr');if(t){t.remove();return}t=document.createElement('div');t.className='tr';t.textContent=b.dataset.he;q.querySelector('.qt').after(t);return}
  if(b.dataset.tf){st[b.dataset.tf]=b.dataset.v==='1';save();b.parentNode.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));return}
  if(a==='read'||a==='slow')speak(cur.title+'. '+cur.text.join(' '),a==='read'?.85:.6);
+ if(a==='stop'){try{speechSynthesis.cancel()}catch(e){}}
+ if(a==='vsay')speak(b.dataset.t,.8);
+ if(a==='vans'){const pi=+b.dataset.p,v=st['v'+pi],it=cur.parts[pi].items[v.i];const ok=b.dataset.k===it[0];if(v.first[it[0]]===undefined)v.first[it[0]]=ok;save();
+  b.parentNode.querySelectorAll('button').forEach(o=>{o.disabled=true;if(o.dataset.k===it[0])o.classList.add('good')});if(!ok)b.classList.add('badx');
+  if(ok){v.i++;save();setTimeout(()=>vocab(pi),700)}else{setTimeout(()=>vocab(pi),1400)}}
+ if(a==='vagain'){const pi=+b.dataset.p;const keep=st['v'+pi].first;st['v'+pi]={i:0,first:keep};save();vocab(pi)}
  if(a==='check')check(false);
  if(a==='show')check(true);
  if(a==='reset'){if(b.dataset.sure){DB.ans[cur.id]={};save();exercise(cur)}else{b.dataset.sure=1;b.textContent='בטוח? לחץ שוב'}}
  if(a==='copy'){navigator.clipboard?.writeText(summary()).then(()=>toast('הסיכום הועתק'),()=>toast('לא הצלחתי להעתיק'))}
 });
-function route(){const id=location.hash.slice(1);const x=EX.find(e=>e.id===id);try{speechSynthesis.cancel()}catch(e){}x?exercise(x):home()}
+function route(){if(!location.hash&&!route.did&&DB.last&&DB.lastDay===today()&&!(DB.done||{})[DB.last]&&EX.some(e=>e.id===DB.last)){route.did=1;location.hash=DB.last;return}route.did=1;const id=location.hash.slice(1);const x=EX.find(e=>e.id===id);try{speechSynthesis.cancel()}catch(e){}x?exercise(x):home()}
+let tmo;addEventListener('scroll',()=>{if(!cur)return;clearTimeout(tmo);tmo=setTimeout(()=>{DB.pos=DB.pos||{};DB.pos[cur.id]=Math.round(scrollY);save()},300)});
 addEventListener('hashchange',route);route();
 try{speechSynthesis.getVoices()}catch(e){}
 }
