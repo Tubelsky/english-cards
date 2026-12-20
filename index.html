@@ -102,7 +102,7 @@ function home(){
  app.innerHTML=`<header>${DOG}<div><h1>התרגילים של ${NAME}</h1><p>אנגלית לכיתה ה׳. ${n} מתוך ${EX.length} תרגילים הושלמו.</p></div></header>
  ${lx?`<a class="ex" href="#${esc(lx.id)}" style="background:#ffc928;color:#3a2a00"><span class="num" style="background:#fff;color:#c2550a">▶</span><span><b>להמשיך מאיפה שעצרת</b><small style="color:#5a4300">${esc(lx.title)}</small></span></a>`:''}
  <div class="list">${EX.map((x,i)=>{const d=DB.done[x.id];return `<a class="ex${d?' done':''}" href="#${esc(x.id)}"><span class="num">${d?'✓':i+1}</span><span><b class="en" style="text-align:start">${esc(x.title)}</b><small>${esc(x.he)}${x.added?` · תרגיל מ־${x.added.split('-').reverse().slice(0,2).map(Number).join('.')}`:''}</small></span><span class="tag">${d?`ציון ${d.grade}${d.prize?' · 🏆':''}`:DB.ans[x.id]&&Object.keys(DB.ans[x.id]).length?'בתהליך':'עוד לא נפתר'}</span></a>`}).join('')}</div>
- <section class="card"><h2>מעקב להורים</h2><p class="sub">התרגיל נגמר כשניקי עונה על כל הכרטיסיות והשאלות ולוחץ "בדוק". הציון נקבע בבדיקה הראשונה (מ־0 עד 100). ציון ${PRIZE} ומעלה מזכה בפרס 🏆.</p>
+ <section class="card"><h2>מעקב להורים</h2><p class="sub">התרגיל נגמר כשניקי עונה על כל הכרטיסיות והשאלות ולוחץ "בדוק". הציון (מ־0 עד 100): השאלות נספרות לפי הבדיקה הראשונה, ואת הכרטיסיות אפשר לתרגל שוב כדי לשפר. ציון ${PRIZE} ומעלה מזכה בפרס 🏆.</p>
  <div style="display:grid;gap:6px;margin-bottom:14px">${EX.map(x=>{const d=DB.done[x.id];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--soft);padding-bottom:6px"><span><span class="en">${esc(x.title)}</span>${x.added?`<span class="ans"> (${x.added.split('-').reverse().slice(0,2).map(Number).join('.')})</span>`:''}</span><span class="ans">${d?`<b style="color:var(--ink)">ציון ${d.grade}</b>${d.prize?' · זכה בפרס 🏆':''} · הושלם ${fmt(d.first)}${d.bestGrade>d.grade?` · אחרי תיקונים ${d.bestGrade}`:''}`:'לא הושלם'}</span></div>`}).join('')}</div>
  <div class="row"><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(summary())}">שליחת סיכום בוואטסאפ</a><button class="btn alt" data-a="copy">העתקת סיכום</button></div></section>`;
 }
@@ -129,11 +129,16 @@ function exercise(x){
  x.parts.forEach((p,pi)=>p.type==='vocab'&&vocab(pi));
  requestAnimationFrame(()=>window.scrollTo(0,(DB.pos||{})[x.id]||0));
 }
+const cnt=v=>Object.values(v.first||{}).filter(Boolean).length;
+function cards(x){let pts=0,tot=0,empty=0;x.parts.forEach((p,pi)=>{if(p.type!=='vocab')return;const n=p.items.length,v=(DB.ans[x.id]||{})['v'+pi]||{i:0,first:{}};tot+=n;
+ if(v.best!==undefined){pts+=Math.max(v.best,v.i>=n?cnt(v):0)}else{pts+=cnt(v);empty+=n-Math.min(v.i,n)}});return {pts,tot,empty}}
+function regrade(x){const d=DB.done[x.id];if(!d||!d.q)return;const c=cards(x);const g=Math.round((d.q.pts+c.pts)/(d.q.tot+c.tot)*100);
+ if(g>d.grade){d.grade=g;d.bestGrade=Math.max(d.bestGrade||0,g);if(g>=PRIZE&&!d.prize){d.prize=true;confetti()}save();toast('הציון עלה ל־'+g+'!')}}
 function vocab(pi){
  const p=cur.parts[pi],box=document.getElementById('v'+pi);if(!box)return;
  const v=st['v'+pi]=st['v'+pi]||{i:0,first:{}};const n=p.items.length;
  if(v.i>=n){const c=Object.values(v.first).filter(Boolean).length;
-  box.innerHTML=`<h2>${esc(p.he)}</h2><p class="sub">סיימת את כל הכרטיסיות! ${c} מתוך ${n} נכונות בניסיון הראשון.</p><button class="btn alt" data-a="vagain" data-p="${pi}">לתרגל שוב (לא משנה את הציון)</button>`;return}
+  const bst=Math.max(v.best||0,c);box.innerHTML=`<h2>${esc(p.he)}</h2><p class="sub">סיימת את כל הכרטיסיות! בסבב הזה: ${c} מתוך ${n} נכונות בניסיון הראשון.${v.best!==undefined?` התוצאה הכי טובה: ${bst} מתוך ${n}.`:''}</p>${bst<n?`<button class="btn" data-a="vagain" data-p="${pi}">לתרגל שוב ולשפר את הציון</button>`:`<button class="btn alt" data-a="vagain" data-p="${pi}">לתרגל שוב</button>`}`;return}
  const it=p.items[v.i],others=p.items.filter(o=>o!==it).sort(()=>Math.random()-.5).slice(0,3);
  const opts=[it,...others].sort(()=>Math.random()-.5);
  box.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${esc(p.he)}</h2><span class="tag">${v.i+1} / ${n}</span></div><p class="sub">${esc(p.sub||'')}</p>
@@ -145,7 +150,7 @@ function vocab(pi){
 function mark(id,ok,text){const q=document.getElementById(id);q.classList.toggle('good',ok);q.classList.toggle('bad',!ok);q.querySelector('.fb').textContent=text}
 function check(show){
  const x=cur;let pts=0,tot=0,empty=0;
- x.parts.forEach((p,pi)=>{if(p.type==='vocab'){const v=st['v'+pi]||{i:0,first:{}};tot+=p.items.length;pts+=Object.values(v.first).filter(Boolean).length;empty+=p.items.length-Math.min(v.i,p.items.length);}});
+ const C=cards(x);
  x.parts.forEach((p,pi)=>p.type!=='vocab'&&p.items.forEach((it,i)=>{const id=`q${pi}_${i}`,v=st[id];
   if(p.type==='open'){tot++;const w=words(v);if(!w.length)empty++;const ok=w.length>0&&it.need.every(g=>g.some(k=>w.includes(norm(k))));if(ok)pts++;
    mark(id,ok,ok?'נכון!':show?'תשובה נכונה: '+it.a:w.length?'לא בדיוק. חפש שוב בסיפור.':'עוד לא כתבת תשובה.')}
@@ -157,16 +162,17 @@ function check(show){
    mark(id,ok,ok?'נכון!':show?'תשובה נכונה: '+it.a:good?'חצי נכון! חסרה עוד מילה.':vals.length?'לא בדיוק. חפש שוב בסיפור.':'עוד לא כתבת.')}
  }));
  document.getElementById('score').classList.add('on');
- const r=pts/tot,grade=Math.round(r*100);
+ const d0=DB.done[x.id],qp=d0&&d0.q?d0.q.pts:pts,qt=d0&&d0.q?d0.q.tot:tot;empty+=C.empty;
+ let grade=Math.round((qp+C.pts)/(qt+C.tot)*100);if(d0&&!show)grade=Math.max(d0.grade,grade);const r=grade/100;
  document.getElementById('pts').textContent='ציון '+grade;
  document.getElementById('msg').textContent=r===1?`מושלם, ${NAME}! כל הכבוד!`:r>=.8?`יופי של עבודה, ${NAME}!`:r>=.5?'יפה! תקן את מה שבאדום ונסה שוב.':'נסה לקרוא שוב את הסיפור ולתקן.';
  let note='תשובות שסומנו באדום אפשר לתקן ולבדוק שוב.';
  if(!show){
   if(empty)note=`יש עוד ${empty} כרטיסיות או תשובות שלא נענו. הציון ייקבע אחרי שעונים על הכל ובודקים.`;
   else{const d=DB.done[x.id];const now=Date.now();
-   if(!d){DB.done[x.id]={first:now,last:now,grade,bestGrade:grade,prize:grade>=PRIZE,tries:1};toast('התרגיל הושלם! הציון נשמר')}
-   else{d.last=now;d.tries++;d.bestGrade=Math.max(d.bestGrade||0,grade)}
-   save();if(grade>=PRIZE)confetti();note=DB.done[x.id].grade!==grade?`הציון שנשמר הוא מהבדיקה הראשונה: ${DB.done[x.id].grade}. אפשר לתקן כדי ללמוד.`:'אפשר לתקן את מה שבאדום כדי ללמוד, אבל הציון כבר נשמר.'}
+   if(!d){DB.done[x.id]={first:now,last:now,grade,bestGrade:grade,prize:grade>=PRIZE,tries:1,q:{pts,tot}};toast('התרגיל הושלם! הציון נשמר')}
+   else{d.last=now;d.tries++;if(!d.q)d.q={pts:Math.round(d.grade/100*(tot+C.tot))-C.pts,tot};if(grade>d.grade){d.grade=grade;if(grade>=PRIZE)d.prize=true}d.bestGrade=Math.max(d.bestGrade||0,grade)}
+   save();if(grade>=PRIZE)confetti();note='הציון של השאלות נקבע בבדיקה הראשונה. את הכרטיסיות אפשר לתרגל שוב, ואם תצליח יותר טוב הציון יעלה.'}
  }
  document.getElementById('note').textContent=note;
  const dd=DB.done[x.id];document.getElementById('prize').innerHTML=dd&&dd.prize&&!show?`<div class="prize"><span>🏆</span><b>זכית בפרס, ${NAME}!</b><small>קיבלת ${dd.grade}. תראה לאבא את המסך הזה.</small></div>`:dd&&!show&&!empty?`<div class="ans">ציון ${PRIZE} ומעלה מזכה בפרס. בתרגיל הבא!</div>`:'';
@@ -185,8 +191,8 @@ document.addEventListener('click',e=>{
  if(a==='vsay')speak(b.dataset.t,.8);
  if(a==='vans'){const pi=+b.dataset.p,v=st['v'+pi],it=cur.parts[pi].items[v.i];const ok=b.dataset.k===it[0];if(v.first[it[0]]===undefined)v.first[it[0]]=ok;save();
   b.parentNode.querySelectorAll('button').forEach(o=>{o.disabled=true;if(o.dataset.k===it[0])o.classList.add('good')});if(!ok)b.classList.add('badx');
-  if(ok){v.i++;save();setTimeout(()=>vocab(pi),700)}else{setTimeout(()=>vocab(pi),1400)}}
- if(a==='vagain'){const pi=+b.dataset.p;const keep=st['v'+pi].first;st['v'+pi]={i:0,first:keep};save();vocab(pi)}
+  if(ok){v.i++;save();if(v.i>=cur.parts[pi].items.length&&v.best!==undefined){const n=cur.parts[pi].items.length;v.best=Math.max(v.best,cnt(v));save();regrade(cur)}setTimeout(()=>vocab(pi),700)}else{setTimeout(()=>vocab(pi),1400)}}
+ if(a==='vagain'){const pi=+b.dataset.p,o=st['v'+pi];st['v'+pi]={i:0,first:{},best:Math.max(o.best||0,cnt(o))};save();vocab(pi)}
  if(a==='check')check(false);
  if(a==='show')check(true);
  if(a==='reset'){if(b.dataset.sure){DB.ans[cur.id]={};save();exercise(cur)}else{b.dataset.sure=1;b.textContent='בטוח? לחץ שוב'}}
