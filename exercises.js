@@ -74,4 +74,41 @@ window.EXERCISES=[
   ]}
  ]
 }
+,{
+ id:'class-trip',
+ title:'Our Class Trip',
+ he:'הטיול של הכיתה',
+ added:'2026-12-21',
+ text:[
+  "Today our class goes on a trip to the zoo. We meet at school at eight o'clock in the morning. Our teacher, Mrs. Cohen, counts the children. There are twenty-five children in our class. We go to the zoo by bus.",
+  "At the zoo, we see many animals. The monkeys are funny. They jump from tree to tree. The elephant is very big and gray. My friend Eli likes the lions, but I like the penguins best. They are black and white, and they swim very fast.",
+  "At twelve o'clock, we eat lunch under a big tree. I have a sandwich and an apple. After lunch, we visit the snakes. Some children are scared, but I am not. We go back to school at three o'clock. We are tired, but happy."
+ ],
+ parts:[
+  {type:'vocab',title:'Words from the story',he:'כרטיסיות מילים',sub:'שמע את המילה ובחר את התרגום הנכון.',items:[
+   ['trip','טיול'],['zoo','גן חיות'],['meet','להיפגש'],['teacher','מורה'],['counts','סופרת'],['bus','אוטובוס'],['funny','מצחיק'],['jump','לקפוץ'],
+   ['gray','אפור'],['penguins','פינגווינים'],['fast','מהר'],['lunch','ארוחת צהריים'],['under','מתחת'],['scared','מפחדים'],['go back','לחזור'],['tired','עייפים']
+  ]},
+  {type:'open',title:'A. Answer the questions',he:'חלק א: ענה על השאלות',sub:'כתוב תשובה קצרה באנגלית.',items:[
+   {q:'Where does the class go today?',he:'לאן הכיתה נוסעת היום?',a:'To the zoo.',need:[['zoo']]},
+   {q:'What time do they meet at school?',he:'באיזו שעה הם נפגשים בבית הספר?',a:"At eight o'clock.",need:[['eight','8']]},
+   {q:'How many children are in the class?',he:'כמה ילדים יש בכיתה?',a:'Twenty-five.',need:[['twenty','25']]},
+   {q:'How do they go to the zoo?',he:'איך הם נוסעים לגן החיות?',a:'By bus.',need:[['bus']]},
+   {q:'What does the writer eat for lunch?',he:'מה הכותב אוכל בארוחת הצהריים?',a:'A sandwich and an apple.',need:[['sandwich','apple']]},
+   {q:'What time do they go back to school?',he:'באיזו שעה הם חוזרים לבית הספר?',a:"At three o'clock.",need:[['three','3']]}
+  ]},
+  {type:'tf',title:'B. True or False',he:'חלק ב: נכון או לא נכון',sub:'בחר True אם המשפט נכון לפי הסיפור, או False אם לא.',items:[
+   {q:"The teacher's name is Mrs. Cohen.",he:'השם של המורה הוא גברת כהן.',a:true,why:'Our teacher, Mrs. Cohen, counts the children.'},
+   {q:'The monkeys are sad.',he:'הקופים עצובים.',a:false,why:'The monkeys are funny.'},
+   {q:'Eli likes the penguins.',he:'אלי אוהב את הפינגווינים.',a:false,why:'Eli likes the lions.'},
+   {q:'They eat lunch under a tree.',he:'הם אוכלים ארוחת צהריים מתחת לעץ.',a:true,why:'They eat lunch under a big tree.'},
+   {q:'The writer is scared of the snakes.',he:'הכותב מפחד מהנחשים.',a:false,why:'Some children are scared, but the writer is not.'}
+  ]},
+  {type:'find',title:'C. Find in the text',he:'חלק ג: מצא בטקסט',sub:'חפש בסיפור והעתק את המילים.',items:[
+   {q:'Three animals',he:'שלוש חיות',n:3,words:['monkeys','elephant','lions','penguins','snakes'],a:'monkeys, elephant, lions, penguins, snakes (any three)'},
+   {q:'Two colors',he:'שני צבעים',n:2,words:['gray','grey','black','white'],a:'gray, black, white (any two)'},
+   {q:'The opposite of "slow"',he:'ההפך של "לאט"',n:1,words:['fast'],a:'fast'}
+  ]}
+ ]
+}
 ];
