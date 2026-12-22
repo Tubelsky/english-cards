@@ -111,4 +111,41 @@ window.EXERCISES=[
   ]}
  ]
 }
+,{
+ id:'grandmas-house',
+ title:"A Rainy Day at Grandma's",
+ he:'יום גשום אצל סבתא',
+ added:'2026-12-22',
+ text:[
+  "It is a cold and rainy Saturday. Lior and her sister Shira visit their grandma. Grandma lives in a small house near the sea. She has a garden with many flowers and an old cat. The cat's name is Mitzi.",
+  "Grandma is a great cook. Today the girls help her make vegetable soup. Lior cuts the carrots and Shira washes the tomatoes. Grandma puts everything in a big pot. The kitchen smells wonderful!",
+  "After lunch, it is still raining, so they can't go outside. They play cards and listen to music. Grandma tells them a story about her childhood in Morocco. At five o'clock, Dad comes to take the girls home. Shira says, \"Thank you, Grandma! Can we come again next week?\""
+ ],
+ parts:[
+  {type:'vocab',title:'Words from the story',he:'כרטיסיות מילים',sub:'שמע את המילה ובחר את התרגום הנכון.',items:[
+   ['rainy','גשום'],['cold','קר'],['visit','לבקר'],['sister','אחות'],['near','ליד'],['cook','טבחית'],['vegetable','ירק'],['cuts','חותכת'],
+   ['washes','שוטפת'],['pot','סיר'],['smells','מריח'],['still','עדיין'],['outside','בחוץ'],['story','סיפור'],['childhood','ילדות'],['again','שוב']
+  ]},
+  {type:'open',title:'A. Answer the questions',he:'חלק א: ענה על השאלות',sub:'כתוב תשובה קצרה באנגלית.',items:[
+   {q:'What is the weather like on Saturday?',he:'איך מזג האוויר בשבת?',a:'It is cold and rainy.',need:[['rainy','rain','raining','cold']]},
+   {q:'Where does Grandma live?',he:'איפה סבתא גרה?',a:'In a small house near the sea.',need:[['sea','house']]},
+   {q:"What is the cat's name?",he:'איך קוראים לחתולה?',a:'Mitzi.',need:[['mitzi','mitsi','mizi']]},
+   {q:'What do the girls help Grandma make?',he:'במה הבנות עוזרות לסבתא להכין?',a:'Vegetable soup.',need:[['soup']]},
+   {q:'What does Lior cut?',he:'מה ליאור חותכת?',a:'The carrots.',need:[['carrots','carrot']]},
+   {q:'What time does Dad come?',he:'באיזו שעה אבא מגיע?',a:"At five o'clock.",need:[['five','5']]}
+  ]},
+  {type:'tf',title:'B. True or False',he:'חלק ב: נכון או לא נכון',sub:'בחר True אם המשפט נכון לפי הסיפור, או False אם לא.',items:[
+   {q:'Lior and Shira are sisters.',he:'ליאור ושירה הן אחיות.',a:true,why:'Lior and her sister Shira visit their grandma.'},
+   {q:'Grandma has a young cat.',he:'לסבתא יש חתולה צעירה.',a:false,why:'Grandma has an old cat.'},
+   {q:'Shira washes the tomatoes.',he:'שירה שוטפת את העגבניות.',a:true,why:'Shira washes the tomatoes.'},
+   {q:'The girls play outside after lunch.',he:'הבנות משחקות בחוץ אחרי ארוחת הצהריים.',a:false,why:"It is still raining, so they can't go outside."},
+   {q:'Grandma tells a story about Morocco.',he:'סבתא מספרת סיפור על מרוקו.',a:true,why:'She tells them about her childhood in Morocco.'}
+  ]},
+  {type:'find',title:'C. Find in the text',he:'חלק ג: מצא בטקסט',sub:'חפש בסיפור והעתק את המילים.',items:[
+   {q:'Two vegetables',he:'שני ירקות',n:2,words:['carrots','tomatoes','tomato'],a:'carrots, tomatoes'},
+   {q:'Two family members',he:'שני בני משפחה',n:2,words:['grandma','sister','dad'],a:'grandma, sister, dad (any two)'},
+   {q:'The opposite of "young"',he:'ההפך של "צעיר"',n:1,words:['old'],a:'old'}
+  ]}
+ ]
+}
 ];

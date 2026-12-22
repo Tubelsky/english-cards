@@ -78,7 +78,7 @@ input[type=text]{width:100%;min-height:48px;font-size:18px;padding:8px 14px;bord
 </head>
 <body>
 <main id="app"><p style="color:#fff">טוען…</p></main>
-<script src="exercises.js?v=4"></script>
+<script src="exercises.js?v=5"></script>
 <script>
 {
 const NAME='ניקי',PRIZE=90;
@@ -134,7 +134,7 @@ function cards(x){let pts=0,tot=0,empty=0;x.parts.forEach((p,pi)=>{if(p.type!=='
  if(v.best!==undefined){pts+=Math.max(v.best,v.i>=n?cnt(v):0)}else{pts+=cnt(v);empty+=n-Math.min(v.i,n)}});return {pts,tot,empty}}
 const TOPIC='niki-english-fa4350c1cb32';
 function notify(x,g,kind){const d=DB.done[x.id];if(d)d.sent=g;DB.out=DB.out||[];DB.out.push({topic:TOPIC,title:kind==='up'?'הציון עלה':'תרגיל הושלם',message:x.title+': ציון '+g+(g>=PRIZE?' 🏆 פרס':''),tags:[g>=PRIZE?'trophy':'white_check_mark']});save();flush()}
-function flush(){const q=DB.out||[];if(!q.length||flush.busy)return;flush.busy=1;fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(q[0])}).then(r=>{flush.busy=0;if(r.ok){q.shift();save();flush()}}).catch(()=>{flush.busy=0})}
+function flush(){const q=DB.out||[];if(!q.length||flush.busy)return;if(!window.fetch)return;flush.busy=1;fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(q[0])}).then(r=>{flush.busy=0;if(r.ok){q.shift();save();flush()}}).catch(()=>{flush.busy=0})}
 addEventListener('online',flush);
 function regrade(x){const d=DB.done[x.id];if(!d||!d.q)return;const c=cards(x);const g=Math.round((d.q.pts+c.pts)/(d.q.tot+c.tot)*100);
  if(g>d.grade){d.grade=g;d.bestGrade=Math.max(d.bestGrade||0,g);if(g>=PRIZE&&!d.prize){d.prize=true;confetti()}save();toast('הציון עלה ל־'+g+'!');notify(x,g,'up')}}
