@@ -148,4 +148,41 @@ window.EXERCISES=[
   ]}
  ]
 }
+,{
+ id:'sports-day',
+ title:'Sports Day',
+ he:'יום ספורט',
+ added:'2026-12-23',
+ text:[
+  "Today is Sports Day at our school. All the children wear blue or yellow T-shirts. I am in the blue team with my best friend, Adam. The sun is shining and it is very hot, so we drink a lot of water.",
+  "The first game is a running race. Adam runs very fast and he comes first! I come third. Then we play basketball. I am not tall, but I can throw the ball well. Our team wins the game, eleven to eight.",
+  "The last game is the tug of war. The yellow team is very strong, and they win. At the end of the day, the head teacher gives medals to the winners. Adam gets a gold medal. I am a little sad, but I am proud of my friend."
+ ],
+ parts:[
+  {type:'vocab',title:'Words from the story',he:'כרטיסיות מילים',sub:'שמע את המילה ובחר את התרגום הנכון.',items:[
+   ['wear','ללבוש'],['team','קבוצה'],['shining','זורחת'],['hot','חם'],['race','מרוץ'],['first','ראשון'],['third','שלישי'],['tall','גבוה'],
+   ['throw','לזרוק'],['wins','מנצחת'],['last','אחרון'],['end','סוף'],['medals','מדליות'],['winners','מנצחים'],['sad','עצוב'],['proud','גאה']
+  ]},
+  {type:'open',title:'A. Answer the questions',he:'חלק א: ענה על השאלות',sub:'כתוב תשובה קצרה באנגלית.',items:[
+   {q:'What special day is it at school today?',he:'איזה יום מיוחד יש היום בבית הספר?',a:'Sports Day.',need:[['sports','sport']]},
+   {q:"What color is the writer's team?",he:'באיזה צבע הקבוצה של הכותב?',a:'Blue.',need:[['blue']]},
+   {q:"Who is the writer's best friend?",he:'מי החבר הכי טוב של הכותב?',a:'Adam.',need:[['adam']]},
+   {q:'Why do the children drink a lot of water?',he:'למה הילדים שותים הרבה מים?',a:'Because it is very hot.',need:[['hot','sun','shining']]},
+   {q:'What is the score of the basketball game?',he:'מה התוצאה של משחק הכדורסל?',a:'Eleven to eight.',need:[['eleven','11'],['eight','8']]},
+   {q:'What does Adam get at the end of the day?',he:'מה אדם מקבל בסוף היום?',a:'A gold medal.',need:[['medal','gold']]}
+  ]},
+  {type:'tf',title:'B. True or False',he:'חלק ב: נכון או לא נכון',sub:'בחר True אם המשפט נכון לפי הסיפור, או False אם לא.',items:[
+   {q:'It is a cold day.',he:'זה יום קר.',a:false,why:'It is very hot.'},
+   {q:'The writer comes first in the race.',he:'הכותב מגיע ראשון במרוץ.',a:false,why:'Adam comes first. The writer comes third.'},
+   {q:'The blue team wins the basketball game.',he:'הקבוצה הכחולה מנצחת במשחק הכדורסל.',a:true,why:'Our team wins the game, eleven to eight.'},
+   {q:'The yellow team wins the tug of war.',he:'הקבוצה הצהובה מנצחת במשיכת החבל.',a:true,why:'The yellow team is very strong, and they win.'},
+   {q:'The writer is proud of Adam.',he:'הכותב גאה באדם.',a:true,why:'I am proud of my friend.'}
+  ]},
+  {type:'find',title:'C. Find in the text',he:'חלק ג: מצא בטקסט',sub:'חפש בסיפור והעתק את המילים.',items:[
+   {q:'Two colors',he:'שני צבעים',n:2,words:['blue','yellow','gold'],a:'blue, yellow, gold (any two)'},
+   {q:'Two sports or games',he:'שני ענפי ספורט או משחקים',n:2,words:['race','running','basketball','tug'],a:'running race, basketball, tug of war (any two)'},
+   {q:'The opposite of "weak"',he:'ההפך של "חלש"',n:1,words:['strong'],a:'strong'}
+  ]}
+ ]
+}
 ];
