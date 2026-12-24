@@ -185,4 +185,41 @@ window.EXERCISES=[
   ]}
  ]
 }
+,{
+ id:'snowy-rabbit',
+ title:'Snowy the Rabbit',
+ he:'הארנבת סנואי',
+ added:'2026-12-24',
+ text:[
+  "Yael has a new pet. It is a small white rabbit, and its name is Snowy. Snowy has big pink eyes, soft fur and very long ears. Snowy lives in a cage in Yael's room.",
+  "Rabbits eat a lot of vegetables. Every day, Yael gives Snowy carrots, lettuce and fresh water. Snowy can't eat chocolate or candy, because it is bad for rabbits. In the afternoon, Yael opens the cage and Snowy hops around the room.",
+  "One evening, Yael can't find Snowy! She looks under the bed and behind the door, but Snowy isn't there. Then she hears a little noise in the kitchen. Snowy is next to the fridge, eating a piece of lettuce. Yael laughs and gives Snowy a big hug."
+ ],
+ parts:[
+  {type:'vocab',title:'Words from the story',he:'כרטיסיות מילים',sub:'שמע את המילה ובחר את התרגום הנכון.',items:[
+   ['pet','חיית מחמד'],['white','לבן'],['fur','פרווה'],['cage','כלוב'],['vegetables','ירקות'],['lettuce','חסה'],['fresh','טרי'],['bad','רע'],
+   ['afternoon','אחר הצהריים'],['hops','מקפצת'],['evening','ערב'],['find','למצוא'],['hears','שומעת'],['noise','רעש'],['laughs','צוחקת'],['hug','חיבוק']
+  ]},
+  {type:'open',title:'A. Answer the questions',he:'חלק א: ענה על השאלות',sub:'כתוב תשובה קצרה באנגלית.',items:[
+   {q:"What is the rabbit's name?",he:'איך קוראים לארנבת?',a:'Snowy.',need:[['snowy','snowie']]},
+   {q:'What color is Snowy?',he:'באיזה צבע סנואי?',a:'White.',need:[['white']]},
+   {q:'Where does Snowy live?',he:'איפה סנואי גרה?',a:"In a cage in Yael's room.",need:[['cage','room']]},
+   {q:'What does Yael give Snowy every day?',he:'מה יעל נותנת לסנואי כל יום?',a:'Carrots, lettuce and fresh water.',need:[['carrots','carrot','lettuce','water']]},
+   {q:"Why can't Snowy eat chocolate?",he:'למה סנואי לא יכולה לאכול שוקולד?',a:'Because it is bad for rabbits.',need:[['bad']]},
+   {q:'Where does Yael find Snowy?',he:'איפה יעל מוצאת את סנואי?',a:'In the kitchen, next to the fridge.',need:[['kitchen','fridge']]}
+  ]},
+  {type:'tf',title:'B. True or False',he:'חלק ב: נכון או לא נכון',sub:'בחר True אם המשפט נכון לפי הסיפור, או False אם לא.',items:[
+   {q:'Snowy has short ears.',he:'לסנואי יש אוזניים קצרות.',a:false,why:'Snowy has very long ears.'},
+   {q:"Snowy lives in Yael's room.",he:'סנואי גרה בחדר של יעל.',a:true,why:"Snowy lives in a cage in Yael's room."},
+   {q:'Snowy eats candy every day.',he:'סנואי אוכלת ממתקים כל יום.',a:false,why:"Snowy can't eat candy. It is bad for rabbits."},
+   {q:'Yael looks under the bed.',he:'יעל מחפשת מתחת למיטה.',a:true,why:'She looks under the bed and behind the door.'},
+   {q:'Yael is angry with Snowy.',he:'יעל כועסת על סנואי.',a:false,why:'Yael laughs and gives Snowy a big hug.'}
+  ]},
+  {type:'find',title:'C. Find in the text',he:'חלק ג: מצא בטקסט',sub:'חפש בסיפור והעתק את המילים.',items:[
+   {q:'Two things Snowy eats or drinks',he:'שני דברים שסנואי אוכלת או שותה',n:2,words:['carrots','lettuce','water'],a:'carrots, lettuce, water (any two)'},
+   {q:'Two places in a house',he:'שני מקומות בבית',n:2,words:['room','kitchen'],a:'room, kitchen'},
+   {q:'The opposite of "hard"',he:'ההפך של "קשה"',n:1,words:['soft'],a:'soft'}
+  ]}
+ ]
+}
 ];
