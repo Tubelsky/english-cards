@@ -107,6 +107,7 @@ input[type=text]{width:100%;min-height:48px;font-size:18px;padding:8px 14px;bord
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
 <main id="app"><p>טוען…</p></main>
 <script src="exercises.js?v=7"></script>
+<script src="cloud.js?v=1"></script>
 <script>
 {
 const NAME='ניקי',PRIZE=90;
@@ -145,7 +146,7 @@ function home(){
  <div class="end">${XMARK}<small>עוד תחנות בדרך</small></div></section>
  <section class="card"><h2>מעקב להורים</h2><p class="sub">התרגיל נגמר כשניקי עונה על כל הכרטיסיות והשאלות ולוחץ "בדוק". הציון (מ־0 עד 100): השאלות נספרות לפי הבדיקה הראשונה, ואת הכרטיסיות אפשר לתרגל שוב כדי לשפר. ציון ${PRIZE} ומעלה מזכה בפרס 🏆.</p>
  <div style="display:grid;gap:6px;margin-bottom:14px">${EX.map(x=>{const d=DB.done[x.id];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--soft);padding-bottom:6px"><span><span class="en">${esc(x.title)}</span>${x.added?`<span class="ans"> (${x.added.split('-').reverse().slice(0,2).map(Number).join('.')})</span>`:''}</span><span class="ans">${d?`<b style="color:var(--ink)">ציון ${d.grade}</b>${d.prize?' · זכה בפרס 🏆':''} · הושלם ${fmt(d.first)}${d.bestGrade>d.grade?` · אחרי תיקונים ${d.bestGrade}`:''}`:'לא הושלם'}</span></div>`}).join('')}</div>
- <div class="row"><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(summary())}">שליחת סיכום בוואטסאפ</a><button class="btn alt" data-a="copy">העתקת סיכום</button></div></section>`;
+ <div class="row"><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(summary())}">שליחת סיכום בוואטסאפ</a><button class="btn alt" data-a="copy">העתקת סיכום</button><a class="btn alt" href="#parent">מעקב חי להורה</a></div></section>`;
  drawMap();
 }
 const STEP=128,TOP=84;
@@ -187,7 +188,7 @@ const cnt=v=>Object.values(v.first||{}).filter(Boolean).length;
 function cards(x){let pts=0,tot=0,empty=0;x.parts.forEach((p,pi)=>{if(p.type!=='vocab')return;const n=p.items.length,v=(DB.ans[x.id]||{})['v'+pi]||{i:0,first:{}};tot+=n;
  if(v.best!==undefined){pts+=Math.max(v.best,v.i>=n?cnt(v):0)}else{pts+=cnt(v);empty+=n-Math.min(v.i,n)}});return {pts,tot,empty}}
 const TOPIC='niki-english-fa4350c1cb32';
-function notify(x,g,kind){const d=DB.done[x.id];if(d)d.sent=g;DB.out=DB.out||[];DB.out.push({topic:TOPIC,title:kind==='up'?'הציון עלה':'תרגיל הושלם',message:x.title+': ציון '+g+(g>=PRIZE?' 🏆 פרס':''),tags:[g>=PRIZE?'trophy':'white_check_mark']});save();flush()}
+function notify(x,g,kind){setTimeout(()=>window.cloudSync&&cloudSync(),50);const d=DB.done[x.id];if(d)d.sent=g;DB.out=DB.out||[];DB.out.push({topic:TOPIC,title:kind==='up'?'הציון עלה':'תרגיל הושלם',message:x.title+': ציון '+g+(g>=PRIZE?' 🏆 פרס':''),tags:[g>=PRIZE?'trophy':'white_check_mark']});save();flush()}
 function flush(){const q=DB.out||[];if(!q.length||flush.busy)return;if(!window.fetch)return;flush.busy=1;fetch('https://ntfy.sh/',{method:'POST',body:JSON.stringify(q[0])}).then(r=>{flush.busy=0;if(r.ok){q.shift();save();flush()}}).catch(()=>{flush.busy=0})}
 addEventListener('online',flush);
 function regrade(x){const d=DB.done[x.id];if(!d||!d.q)return;const c=cards(x);const g=Math.round((d.q.pts+c.pts)/(d.q.tot+c.tot)*100);
@@ -256,9 +257,10 @@ document.addEventListener('click',e=>{
  if(a==='reset'){if(b.dataset.sure){DB.ans[cur.id]={};save();exercise(cur)}else{b.dataset.sure=1;b.textContent='בטוח? לחץ שוב'}}
  if(a==='copy'){navigator.clipboard?.writeText(summary()).then(()=>toast('הסיכום הועתק'),()=>toast('לא הצלחתי להעתיק'))}
 });
-setTimeout(()=>{EX.forEach(x=>{const d=DB.done[x.id];if(d&&d.sent===undefined)notify(x,d.grade,'done')});flush()},1500);
-function route(){if(!location.hash&&!route.did&&DB.last&&DB.lastDay===today()&&!(DB.done||{})[DB.last]&&EX.some(e=>e.id===DB.last)){route.did=1;location.hash=DB.last;return}route.did=1;const id=location.hash.slice(1);const x=EX.find(e=>e.id===id);try{speechSynthesis.cancel()}catch(e){}x?exercise(x):home()}
+setTimeout(()=>{EX.forEach(x=>{const d=DB.done[x.id];if(d&&d.sent===undefined)notify(x,d.grade,'done')});flush();window.cloudSync&&cloudSync()},1500);
+function route(){if(!location.hash&&!route.did&&DB.last&&DB.lastDay===today()&&!(DB.done||{})[DB.last]&&EX.some(e=>e.id===DB.last)){route.did=1;location.hash=DB.last;return}route.did=1;const id=location.hash.slice(1);const x=EX.find(e=>e.id===id);try{speechSynthesis.cancel()}catch(e){}if(id==='parent'&&window.parentView){window.scrollTo(0,0);return parentView(app)}x?exercise(x):home()}
 let tmo;addEventListener('scroll',()=>{if(!cur)return;clearTimeout(tmo);tmo=setTimeout(()=>{DB.pos=DB.pos||{};DB.pos[cur.id]=Math.round(scrollY);save()},300)});
+window.CTX={EX,NAME,save,get DB(){return DB},clearCur(){cur=null}};
 addEventListener('hashchange',route);route();
 try{speechSynthesis.getVoices()}catch(e){}
 }
