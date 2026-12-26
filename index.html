@@ -6,32 +6,32 @@
 <title>תרגילים באנגלית</title>
 <meta name="claude:search" content="Interactive English reading exercises for grade 5 with Hebrew instructions. The student picks an exercise, reads a short story, listens to it read aloud, answers open questions, true or false and find-in-the-text tasks, checks the answers and gets a score. Completed exercises are marked with score and date, and a parent can send a progress summary. Bright, friendly worksheet style.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&family=Fredoka:wght@500;700&family=Amatic+SC:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#2f6dff,#0d1745);--bg2:light-dark(#7db7ff,#1b2b72);--card:light-dark(#fff,#1a2458);--soft:light-dark(#eef3ff,#24306b);--ink:light-dark(#14213d,#f3f5ff);--mute:light-dark(#5a6788,#b4bde6);--acc:#ff7a1a;--ok:#12a85c;--bad:#e8334a;--line:light-dark(#d5dbea,#4a5590)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbf6ea;--card:#fffaf0;--soft:#f5ebd6;--ink:#3b2a17;--mute:#7a6247;--acc:#c4532b;--accd:#8c3519;--ok:#2e8b57;--bad:#b8322a;--line:#e3d1ac;--gold:#d9a521;--brown:#5a3a1a}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2));background-attachment:fixed;color:var(--ink);font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip;min-height:100vh}
+body{margin:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .09 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 15% 0%,#f6e7c4 0,transparent 55%),radial-gradient(ellipse at 100% 100%,#f3e2bd 0,transparent 50%),var(--bg);background-attachment:fixed;color:var(--ink);font:17px/1.55 Rubik,Arial,sans-serif;overflow-x:clip;min-height:100vh}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;-webkit-tap-highlight-color:transparent}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid #ffc928;outline-offset:2px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 .en{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:Fredoka,Rubik,sans-serif}
 main{max-width:860px;margin:0 auto;padding:16px max(16px,3vw) 60px;display:grid;gap:18px}
-header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;color:#fff;padding-top:6px}
+header{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;color:var(--ink);padding-top:6px}
 header svg{width:clamp(84px,16vw,120px);height:auto}
-header h1{margin:0;font-size:clamp(28px,6vw,42px);line-height:1.08;font-weight:800}
-header p{margin:4px 0 0;opacity:.92}
-.card{background:var(--card);border-radius:26px;padding:clamp(18px,3vw,28px);box-shadow:0 10px 0 rgba(0,0,0,.12)}
-h2{margin:0 0 4px;font-size:24px;line-height:1.15}
+header h1{margin:0;font:700 clamp(44px,10vw,60px)/1 'Amatic SC',Rubik,sans-serif;color:var(--brown)}
+header p{margin:4px 0 0;color:var(--mute)}
+.card{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .09 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);box-shadow:0 6px 0 rgba(120,80,30,.14),0 14px 30px -18px rgba(90,55,20,.35)}
+h2{margin:0 0 4px;font:700 34px/1.05 'Amatic SC',Rubik,sans-serif;color:var(--brown)}
 .sub{color:var(--mute);margin:0 0 14px}
-.story h2{font-size:32px}
+.story h2{font-size:40px}
 .story p{margin:0 0 12px;font-size:19px;line-height:1.7}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.btn{background:var(--acc);color:#fff;font-weight:800;border-radius:16px;padding:10px 20px;min-height:48px;box-shadow:0 5px 0 #c2550a;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c2550a}
+.btn{background:var(--acc);color:#fff;font-weight:800;border-radius:16px;padding:10px 20px;min-height:48px;box-shadow:0 5px 0 var(--accd);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--accd)}
 .btn.alt{background:var(--soft);color:var(--ink);box-shadow:0 5px 0 var(--line)}
 .btn.ok{background:var(--ok);box-shadow:0 5px 0 #0b7340}
-.back{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.22);color:#fff;font-size:26px;font-weight:800;display:grid;place-items:center;text-decoration:none;flex:none}
+.back{width:44px;height:44px;border-radius:50%;background:var(--soft);border:1.5px solid var(--line);color:var(--brown);font-size:26px;font-weight:800;display:grid;place-items:center;text-decoration:none;flex:none}
 .list{display:grid;gap:14px}
 .ex{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:24px;padding:16px 18px;box-shadow:0 8px 0 rgba(0,0,0,.14);text-decoration:none;color:inherit}
 .ex .num{width:52px;height:52px;border-radius:16px;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 24px Fredoka,Rubik,sans-serif}
@@ -40,32 +40,33 @@ h2{margin:0 0 4px;font-size:24px;line-height:1.15}
 .ex small{color:var(--mute);font-size:15px}
 .tag{font-size:14px;font-weight:700;border-radius:99px;padding:4px 12px;background:var(--soft);white-space:nowrap}
 .ex.done .tag{background:#dcfbe9;color:#0b5c33}
-.map{position:relative;background:radial-gradient(circle at 20% 15%,#fff7e0 0,transparent 40%),linear-gradient(160deg,#fbefd0,#f1dba8);border-radius:28px;box-shadow:0 10px 0 rgba(0,0,0,.14),inset 0 0 0 3px #e2c486;overflow:hidden;min-height:300px;color:#3a2a10}
-.map::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(138,90,43,.35);border-radius:22px;pointer-events:none}
-.compass{position:absolute;top:14px;inset-inline-start:14px;width:54px;opacity:.8}
-.start{position:absolute;top:14px;left:50%;transform:translateX(-50%);background:#8a5a2b;color:#fff;font-weight:800;font-size:15px;border-radius:99px;padding:3px 14px}
+.map{position:relative;min-height:300px;color:#3b2410;margin:6px 0}
+.paper{position:absolute;inset:0;border-radius:6px;filter:url(#torn);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .27 0 0 0 0 .09 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),radial-gradient(circle at 78% 22%,rgba(150,95,30,.22) 0,transparent 18%),radial-gradient(circle at 18% 64%,rgba(150,95,30,.18) 0,transparent 15%),radial-gradient(circle at 60% 88%,rgba(150,95,30,.16) 0,transparent 20%),radial-gradient(ellipse at 50% 40%,#f3dcaa 0,#e6c287 55%,#d6a764 100%);box-shadow:inset 0 0 22px 4px rgba(90,40,5,.75),inset 0 0 70px 18px rgba(130,70,20,.45),0 18px 30px -16px rgba(90,55,20,.5)}
+.compass{position:absolute;width:96px;opacity:.85;transform:translateX(-50%)}
+.start{position:absolute;top:8px;left:50%;transform:translateX(-50%);font:700 30px/1 'Amatic SC',Rubik,sans-serif;color:var(--brown)}
 .trail{position:absolute;inset:0;pointer-events:none}
-.trail path{fill:none;stroke:#a0703f;stroke-width:4;stroke-dasharray:10 9;stroke-linecap:round}
-.trail path.walked{stroke:var(--ok)}
+.trail path{fill:none;stroke:#4a2c12;stroke-width:3.5;stroke-dasharray:10 8;stroke-linecap:round;opacity:.85}
+.trail path.walked{stroke:#1f7a45;opacity:1}
+.doodle{position:absolute;width:54px;transform:translate(-50%,-50%);opacity:.7;pointer-events:none}
 .stop{position:absolute;width:0;height:0;text-decoration:none;color:inherit}
-.dot{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:#fff;border:4px solid #a0703f;display:grid;place-items:center;font:800 24px Fredoka,Rubik,sans-serif;color:#8a5a2b;box-shadow:0 5px 0 rgba(90,55,20,.25)}
-.dot svg{width:34px;height:34px}
-.done .dot{background:var(--ok);border-color:#0b7340}
-.next .dot{background:var(--acc);border-color:#c2550a;color:#fff;animation:pulse 1.6s infinite}
-.cup{position:absolute;top:-16px;inset-inline-end:-18px;width:34px;height:34px;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-.cup svg{width:26px;height:26px}
-.me{position:absolute;top:-38px;left:34px;width:46px}
-.r .me{left:auto;right:34px}
+.dot{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:#f8e9c6;border:3px solid #4a2c12;display:grid;place-items:center;font:700 24px Fredoka,Rubik,sans-serif;color:#4a2c12;box-shadow:0 0 0 4px rgba(248,233,198,.6),0 4px 0 rgba(70,35,10,.35)}
+.dot svg{width:32px;height:32px}
+.done .dot{background:var(--ok);border-color:#1d5e39}
+.next .dot{background:var(--acc);border-color:var(--accd);color:#fff;animation:pulse 1.6s infinite}
+.cup{position:absolute;top:-17px;inset-inline-end:-19px;width:34px;height:34px;background:#fff6dc;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:0 2px 6px rgba(70,35,10,.3)}
+.cup svg{width:24px;height:24px}
+.me{position:absolute;top:-40px;left:32px;width:46px}
+.r .me{left:auto;right:32px}
 .me svg{width:46px;height:auto}
-.lbl{position:absolute;top:-24px;left:40px;width:min(46vw,250px);display:grid;gap:1px;background:rgba(255,255,255,.75);border-radius:14px;padding:6px 10px;text-align:start}
+.lbl{position:absolute;top:-25px;left:40px;width:min(44vw,240px);display:grid;gap:1px;background:rgba(255,247,226,.72);border:1.5px dashed rgba(74,44,18,.35);border-radius:12px;padding:5px 10px;text-align:start}
 .r .lbl{left:auto;right:40px}
-.lbl b{font-size:17px;line-height:1.15;text-align:inherit}
-.lbl small{font-size:13px;color:#6b5030}
-.won .lbl small{color:#8a5f00;font-weight:700}
-.end{position:absolute;transform:translateX(-50%);display:grid;justify-items:center}
-.end svg{width:72px}
-.end small{font-size:13px;color:#6b5030;font-weight:600}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,122,26,.55),0 5px 0 rgba(90,55,20,.25)}100%{box-shadow:0 0 0 18px rgba(255,122,26,0),0 5px 0 rgba(90,55,20,.25)}}
+.lbl b{font-size:17px;line-height:1.15;text-align:inherit;color:#3b2410}
+.lbl small{font-size:13px;color:#6b4a26}
+.won .lbl small{color:#7a5200;font-weight:700}
+.end{position:absolute;transform:translateX(-50%);display:grid;justify-items:center;gap:2px}
+.end svg{width:70px}
+.end small{font:700 22px/1 'Amatic SC',Rubik,sans-serif;color:#7a1f12}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(196,83,43,.6),0 4px 0 rgba(70,35,10,.35)}100%{box-shadow:0 0 0 18px rgba(196,83,43,0),0 4px 0 rgba(70,35,10,.35)}}
 .q{border-top:2px solid var(--soft);padding:14px 0;display:grid;gap:8px}
 .q:first-of-type{border-top:0}
 .qt{display:flex;gap:10px;align-items:baseline;justify-content:space-between}
@@ -88,12 +89,12 @@ input[type=text]{width:100%;min-height:48px;font-size:18px;padding:8px 14px;bord
 #score .big{font:800 56px/1 Fredoka,Rubik,sans-serif;color:var(--acc)}
 .vbar{height:12px;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:14px}.vbar i{display:block;height:100%;background:var(--acc);transition:width .4s}
 .vq{display:flex;gap:14px;align-items:center;justify-content:center;margin:6px 0 16px;direction:ltr}
-.spk{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 5px 0 #c2550a}
+.spk{width:64px;height:64px;border-radius:50%;background:var(--acc);display:grid;place-items:center;box-shadow:0 5px 0 var(--accd)}
 .vw{font-size:clamp(30px,8vw,40px)}
 .vopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .vo{min-height:64px;border-radius:18px;background:var(--soft);border:3px solid var(--line);font-size:20px;font-weight:700;padding:8px}
 .vo.good{border-color:var(--ok);background:#dcfbe9;color:#0b5c33}.vo.badx{border-color:var(--bad);background:#ffe1e5;color:#8a1022}
-.prize{display:grid;justify-items:center;gap:4px;background:#fff3c4;color:#3a2a00;border-radius:22px;padding:16px 24px;border:3px solid #ffc928}
+.prize{display:grid;justify-items:center;gap:4px;background:#fbefc8;color:#3a2a00;border-radius:22px;padding:16px 24px;border:3px solid var(--gold)}
 .prize span{font-size:64px;line-height:1}.prize b{font-size:24px}
 .conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:8;pointer-events:none;animation:fall linear forwards}
 .toast{position:fixed;inset-inline:0;top:16px;margin:auto;width:max-content;max-width:90vw;background:var(--ok);color:#fff;font-weight:800;padding:12px 22px;border-radius:18px;z-index:9}
@@ -103,7 +104,8 @@ input[type=text]{width:100%;min-height:48px;font-size:18px;padding:8px 14px;bord
 </style>
 </head>
 <body>
-<main id="app"><p style="color:#fff">טוען…</p></main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="torn" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main id="app"><p>טוען…</p></main>
 <script src="exercises.js?v=7"></script>
 <script>
 {
@@ -111,6 +113,14 @@ const NAME='ניקי',PRIZE=90;
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const RABBIT=`<svg viewBox="0 0 140 150" aria-hidden="true"><ellipse cx="70" cy="142" rx="44" ry="6" fill="rgba(0,0,0,.18)"/><path d="M50 58 Q38 4 50 2 Q64 2 62 56Z" fill="#f4f1ee"/><path d="M52 52 Q45 14 51 9 Q58 10 58 50Z" fill="#ffb3c4"/><path d="M78 56 Q78 4 92 4 Q104 8 90 60Z" fill="#f4f1ee"/><path d="M82 52 Q84 14 91 11 Q97 14 88 54Z" fill="#ffb3c4"/><ellipse cx="70" cy="114" rx="38" ry="30" fill="#f4f1ee"/><ellipse cx="70" cy="118" rx="22" ry="20" fill="#fff"/><circle cx="70" cy="78" r="32" fill="#f4f1ee"/><path d="M40 82 Q44 104 70 108 Q96 104 100 82 Q96 100 70 102 Q44 100 40 82Z" fill="#e4ded8"/><circle cx="57" cy="74" r="6.5" fill="#14213d"/><circle cx="83" cy="74" r="6.5" fill="#14213d"/><circle cx="59" cy="72" r="2.2" fill="#fff"/><circle cx="85" cy="72" r="2.2" fill="#fff"/><circle cx="48" cy="88" r="6" fill="#ffb3c4" opacity=".7"/><circle cx="92" cy="88" r="6" fill="#ffb3c4" opacity=".7"/><path d="M65 85 Q70 81 75 85 Q70 91 65 85Z" fill="#ff7a9a"/><path d="M70 90 v4 M64 97 Q70 101 76 97" stroke="#14213d" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M50 90 h-18 M50 94 l-16 4 M90 90 h18 M90 94 l16 4" stroke="#bdb5ad" stroke-width="1.6" stroke-linecap="round"/><path d="M96 112 L120 98 Q126 96 124 102 L102 122Z" fill="#ff8a2a"/><path d="M118 98 l8 -10 M121 100 l12 -4 M116 96 l2 -12" stroke="#3aa655" stroke-width="3" stroke-linecap="round"/><ellipse cx="98" cy="118" rx="9" ry="7" fill="#f4f1ee"/><ellipse cx="52" cy="140" rx="12" ry="6" fill="#f4f1ee"/><ellipse cx="88" cy="140" rx="12" ry="6" fill="#f4f1ee"/></svg>`;
 const CUP=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v4a5 5 0 0 1-10 0z" fill="#ffc21a" stroke="#c98a00" stroke-width="1.2"/><path d="M7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4" fill="none" stroke="#c98a00" stroke-width="1.6"/><path d="M12 12v4M8 21h8l-1-3H9z" fill="#ffc21a" stroke="#c98a00" stroke-width="1.2"/></svg>`;
+const XMARK=`<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M14 18 C24 22 40 38 66 66 C62 70 58 68 54 64 C38 48 22 30 10 24 C8 20 10 17 14 18Z" fill="#9b2416"/><path d="M64 12 C60 26 44 44 18 68 C14 66 13 62 17 58 C34 42 50 26 58 12 C60 9 64 9 64 12Z" fill="#9b2416"/><path d="M14 18 C24 22 40 38 66 66" stroke="#6e150b" stroke-width="1.2" fill="none" opacity=".6"/></svg>`;
+const COMPASS=`<svg viewBox="-60 -60 120 120" aria-hidden="true" font-family="Georgia,serif" font-style="italic" fill="#3b2410"><circle r="34" fill="none" stroke="#3b2410" stroke-width="1.6"/><circle r="30" fill="none" stroke="#3b2410" stroke-width=".8"/><g stroke="#3b2410" stroke-width=".8"><path d="M0-44 L7-7 L44 0 L7 7 L0 44 L-7 7 L-44 0 L-7-7Z" fill="#f1d9a6"/><path d="M0-44 L7-7 L0 0Z M44 0 L7 7 L0 0Z M0 44 L-7 7 L0 0Z M-44 0 L-7-7 L0 0Z" fill="#3b2410"/><path d="M0 0 L22-22 L4-4Z M0 0 L22 22 L4 4Z M0 0 L-22 22 L-4 4Z M0 0 L-22-22 L-4-4Z" fill="#7a4a20"/></g><circle r="5" fill="#9b2416"/><text y="-48" text-anchor="middle" font-size="13">N</text><text y="58" text-anchor="middle" font-size="13">S</text><text x="52" y="5" text-anchor="middle" font-size="13">E</text><text x="-52" y="5" text-anchor="middle" font-size="13">W</text></svg>`;
+const DOODLES=[
+`<svg viewBox="0 0 60 50"><g fill="none" stroke="#4a2c12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 44 L20 16 L28 28 L36 10 L56 44Z"/><path d="M32 18 L36 10 L40 18 M16 22 L20 16 L24 22"/></g></svg>`,
+`<svg viewBox="0 0 60 60"><g fill="none" stroke="#4a2c12" stroke-width="2" stroke-linecap="round"><path d="M30 56 Q26 36 32 22"/><path d="M32 22 Q20 12 8 18 M32 22 Q30 8 18 4 M32 22 Q44 8 54 12 M32 22 Q48 20 56 30"/><path d="M14 56 H46"/></g></svg>`,
+`<svg viewBox="0 0 60 40"><g fill="none" stroke="#4a2c12" stroke-width="2" stroke-linecap="round"><path d="M4 14 q7-7 13 0 t13 0 t13 0 t13 0"/><path d="M8 28 q7-7 13 0 t13 0 t13 0"/></g></svg>`,
+`<svg viewBox="0 0 60 60"><g stroke="#4a2c12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 54 L14 22 Q26 16 34 22 L28 54Z" fill="#e58a3a"/><path d="M24 18 Q18 4 10 6 M26 17 Q28 2 36 4 M28 18 Q38 10 44 16" fill="none" stroke="#2f7a3a"/></g></svg>`,
+`<svg viewBox="0 0 70 60"><g fill="none" stroke="#4a2c12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40 H62 L54 52 H16Z"/><path d="M34 40 V6 M34 8 L56 34 H34 M32 12 L14 34 H32"/><path d="M2 56 q6-4 12 0 t12 0 t12 0 t12 0 t12 0"/></g></svg>`];
 const CHEST=`<svg viewBox="0 0 80 64" aria-hidden="true"><rect x="8" y="28" width="64" height="32" rx="5" fill="#b0652a"/><path d="M8 30 Q8 8 40 8 Q72 8 72 30Z" fill="#c97935"/><rect x="36" y="8" width="8" height="52" fill="#ffc21a"/><rect x="33" y="26" width="14" height="12" rx="3" fill="#e09b00"/><rect x="8" y="28" width="64" height="4" fill="#8a4a1a"/></svg>`;
 const EX=window.EXERCISES||[];
 const app=document.getElementById('app');
@@ -128,11 +138,11 @@ function home(){
  cur=null;document.title='תרגילים באנגלית';window.scrollTo(0,0);
  const n=EX.filter(x=>DB.done[x.id]).length;const lx=EX.find(e=>e.id===DB.last&&!DB.done[e.id]);
  app.innerHTML=`<header>${RABBIT}<div><h1>התרגילים של ${NAME}</h1><p>אנגלית לכיתה ה׳. ${n} מתוך ${EX.length} תרגילים הושלמו.</p></div></header>
- ${lx?`<a class="ex" href="#${esc(lx.id)}" style="background:#ffc928;color:#3a2a00"><span class="num" style="background:#fff;color:#c2550a">▶</span><span><b>להמשיך מאיפה שעצרת</b><small style="color:#5a4300">${esc(lx.title)}</small></span></a>`:''}
- <section class="map" aria-label="מפת התרגילים"><div class="compass" aria-hidden="true"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-dasharray="3 4"/><path d="M30 6 L35 30 L30 54 L25 30Z" fill="#8a5a2b"/><path d="M30 6 L35 30 L25 30Z" fill="#e8334a"/><text x="30" y="5" font-size="9" text-anchor="middle" fill="#8a5a2b" font-family="Fredoka,sans-serif">N</text></svg></div>
+ ${lx?`<a class="ex" href="#${esc(lx.id)}" style="background:#f3d98f;color:#3a2a00;border:1.5px solid #d9b45a"><span class="num" style="background:var(--acc);color:#fff">▶</span><span><b>להמשיך מאיפה שעצרת</b><small style="color:#5a4300">${esc(lx.title)}</small></span></a>`:''}
+ <section class="map" aria-label="מפת התרגילים"><div class="paper" aria-hidden="true"></div><div class="compass" aria-hidden="true">${COMPASS}</div><div id="doodles" aria-hidden="true"></div>
  <div class="start">התחלה</div><svg class="trail" id="trail" aria-hidden="true"></svg>
  ${EX.map((x,i)=>{const d=DB.done[x.id],nx=!d&&EX.findIndex(e=>!DB.done[e.id])===i;return `<a class="stop${d?' done':''}${nx?' next':''}${d&&d.prize?' won':''}" href="#${esc(x.id)}" data-i="${i}"><span class="dot">${d?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>':i+1}${d&&d.prize?`<span class="cup">${CUP}</span>`:''}${nx?`<span class="me">${RABBIT}</span>`:''}</span><span class="lbl"><b class="en">${esc(x.title)}</b><small>${x.added?x.added.split('-').reverse().slice(0,2).map(Number).join('.')+' · ':''}${d?'ציון '+d.grade:nx?'התחנה הבאה':'עוד לא נפתר'}</small></span></a>`}).join('')}
- <div class="end">${CHEST}<small>עוד תחנות בדרך</small></div></section>
+ <div class="end">${XMARK}<small>עוד תחנות בדרך</small></div></section>
  <section class="card"><h2>מעקב להורים</h2><p class="sub">התרגיל נגמר כשניקי עונה על כל הכרטיסיות והשאלות ולוחץ "בדוק". הציון (מ־0 עד 100): השאלות נספרות לפי הבדיקה הראשונה, ואת הכרטיסיות אפשר לתרגל שוב כדי לשפר. ציון ${PRIZE} ומעלה מזכה בפרס 🏆.</p>
  <div style="display:grid;gap:6px;margin-bottom:14px">${EX.map(x=>{const d=DB.done[x.id];return `<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--soft);padding-bottom:6px"><span><span class="en">${esc(x.title)}</span>${x.added?`<span class="ans"> (${x.added.split('-').reverse().slice(0,2).map(Number).join('.')})</span>`:''}</span><span class="ans">${d?`<b style="color:var(--ink)">ציון ${d.grade}</b>${d.prize?' · זכה בפרס 🏆':''} · הושלם ${fmt(d.first)}${d.bestGrade>d.grade?` · אחרי תיקונים ${d.bestGrade}`:''}`:'לא הושלם'}</span></div>`}).join('')}</div>
  <div class="row"><a class="btn ok" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(summary())}">שליחת סיכום בוואטסאפ</a><button class="btn alt" data-a="copy">העתקת סיכום</button></div></section>`;
@@ -142,10 +152,12 @@ const STEP=128,TOP=84;
 function drawMap(){const m=app.querySelector('.map');if(!m)return;const W=m.clientWidth,stops=[...m.querySelectorAll('.stop')];
  const pts=stops.map((a,i)=>{const x=W*(i%2?.72:.28),y=TOP+i*STEP;a.style.left=x+'px';a.style.top=y+'px';a.classList.toggle('r',x>W/2);return [x,y]});
  const endY=TOP+stops.length*STEP;m.style.height=(endY+100)+'px';const end=m.querySelector('.end');end.style.top=endY+'px';end.style.left=(W*(stops.length%2?.72:.28))+'px';
- pts.push([W*(stops.length%2?.72:.28),endY-8]);const all=[[W/2,34],...pts];
+ pts.push([W*(stops.length%2?.72:.28),endY-8]);const all=[[W/2,44],...pts];
  const seg=(a,b)=>`M${a[0]} ${a[1]} C${a[0]} ${a[1]+STEP*.55} ${b[0]} ${b[1]-STEP*.55} ${b[0]} ${b[1]}`;
  let done=0;stops.forEach((a,i)=>{if(a.classList.contains('done')&&i===done)done++});
  const svg=document.getElementById('trail');svg.setAttribute('width',W);svg.setAttribute("height",endY+100);
+ const cx=W*(stops.length%2?.28:.72),cm=m.querySelector('.compass');cm.style.left=cx+'px';cm.style.top=(endY-48)+'px';
+ const dd=m.querySelector('#doodles');dd.innerHTML=stops.slice(0,-1).map((a,i)=>`<div class="doodle" style="left:${W*(i%2?.9:.1)}px;top:${TOP+i*STEP+STEP/2}px">${DOODLES[i%DOODLES.length]}</div>`).join('');
  svg.innerHTML=all.slice(1).map((b,i)=>`<path d="${seg(all[i],b)}" class="${i<done?'walked':''}"/>`).join('');}
 addEventListener('resize',()=>{if(!cur)drawMap()});
 function summary(){return `התרגילים באנגלית של ${NAME}:\n`+EX.map(x=>{const d=DB.done[x.id];return `• ${x.title}: `+(d?`ציון ${d.grade}${d.prize?' 🏆 פרס':''}, הושלם ${fmt(d.first)}`:'עוד לא הושלם')}).join('\n')}
@@ -162,7 +174,7 @@ function exercise(x){
   if(p.type==='find')return `<div class="q" id="${id}">${head}<div class="${it.n>1?'two':''}">${Array.from({length:it.n},(_,j)=>`<input type="text" class="en" data-k="${id}" data-j="${j}" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc((v||[])[j]||'')}" aria-label="${esc(it.q)} ${j+1}">`).join('')}</div><div class="fb"></div></div>`;
  }).join('')}</section>`;
  const d=DB.done[x.id];
- app.innerHTML=`<div class="row" style="color:#fff"><a class="back" href="#" aria-label="חזרה לרשימה">›</a><h1 style="margin:0;font-size:clamp(26px,5vw,36px)">תרגיל קריאה</h1>${d?`<span class="tag" style="background:#dcfbe9;color:#0b5c33">הושלם ${d.best}/${d.tot}</span>`:''}</div>
+ app.innerHTML=`<div class="row" style="color:var(--brown)"><a class="back" href="#" aria-label="חזרה לרשימה">›</a><h1 style="margin:0;font:700 clamp(38px,8vw,50px)/1 'Amatic SC',Rubik,sans-serif">תרגיל קריאה</h1>${d?`<span class="tag" style="background:#dcfbe9;color:#0b5c33">הושלם ${d.best}/${d.tot}</span>`:''}</div>
  <section class="card story"><div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="sub" style="margin:0">קרא את הסיפור</span><div class="row"><button class="btn" data-a="read">הקרא לי את הסיפור</button><button class="btn alt" data-a="slow">לאט</button><button class="btn alt" data-a="stop" style="background:var(--bad);color:#fff;box-shadow:0 5px 0 #a31428">עצור ■</button></div></div>
  <div class="en"><h2>${esc(x.title)}</h2>${x.text.map(t=>`<p>${esc(t)}</p>`).join('')}</div></section>
  ${x.parts.map(part).join('')}
@@ -224,7 +236,7 @@ function check(show){
  const dd=DB.done[x.id];document.getElementById('prize').innerHTML=dd&&dd.prize&&!show?`<div class="prize"><span>🏆</span><b>זכית בפרס, ${NAME}!</b><small>קיבלת ${dd.grade}. תראה לאבא את המסך הזה.</small></div>`:dd&&!show&&!empty?`<div class="ans">ציון ${PRIZE} ומעלה מזכה בפרס. בתרגיל הבא!</div>`:'';
 }
 function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
-function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff7a1a','#ffc21a','#12a85c','#2f6dff','#e8334a','#7b5cff'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%6];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=['#ff7a1a','#ffc21a','#12a85c','#8a5a2b','#e8334a','#7b5cff'];for(let i=0;i<70;i++){const d=document.createElement('div');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%6];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}
 function voice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));const sc=v=>(/natural|neural|online|enhanced|premium/i.test(v.name)?50:0)+(/google us english|samantha|aria|jenny|ava/i.test(v.name)?20:0)+(/en[-_]us/i.test(v.lang)?10:0);return vs.sort((a,b)=>sc(b)-sc(a))[0]}catch(e){}}
 function speak(t,rate){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=rate;const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 app.addEventListener('input',e=>{const i=e.target.closest('input[data-k]');if(!i||!st)return;if(i.dataset.j!==undefined){(st[i.dataset.k]=st[i.dataset.k]||[])[+i.dataset.j]=i.value}else st[i.dataset.k]=i.value;save()});
