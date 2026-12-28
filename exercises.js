@@ -223,39 +223,39 @@ window.EXERCISES=[
  ]
 }
 ,{
- id:'zoo-day',
- title:'A Day at the Zoo',
- he:'יום בגן החיות',
+ id:'camping-night',
+ title:'A Night in a Tent',
+ he:'לילה באוהל',
  added:'2026-12-28',
  text:[
-  "Last Friday, Noa and her family went to the zoo. The weather was sunny and warm. At the gate, Dad bought four tickets and a map of the zoo.",
-  "First, they visited the monkeys. The monkeys were very funny. They jumped from tree to tree and ate bananas. Then they saw a tall giraffe with a long neck. It was eating leaves from the top of a tree.",
-  "At noon, the family sat under a big tree and ate sandwiches. After lunch, they watched the lions. One lion was sleeping on a rock, and another lion was roaring loudly. Noa's little brother, Ben, was scared and held Mom's hand. At the end of the day, Noa bought a small toy elephant at the gift shop. She was tired but very happy."
+  "Last summer, Omer and his dad went camping in the Galilee. They drove for two hours and stopped next to a quiet river. Dad and Omer put up a green tent between two trees.",
+  "In the evening, they collected dry sticks and made a small campfire. They cooked corn and potatoes on the fire. Then they looked up at the sky. There were hundreds of bright stars. Dad showed Omer the moon through a small telescope.",
+  "At night, Omer heard a strange sound outside the tent. He was a little afraid, so he took his flashlight and looked out. It was only a hedgehog looking for food! In the morning, they swam in the cold river and packed their bags. Omer said, \"Dad, can we go camping again next month?\""
  ],
  parts:[
   {type:'vocab',title:'Words from the story',he:'כרטיסיות מילים',sub:'שמע את המילה ובחר את התרגום הנכון.',items:[
-   ['zoo','גן חיות'],['weather','מזג אוויר'],['sunny','שמשי'],['warm','חם'],['tickets','כרטיסים'],['map','מפה'],['funny','מצחיק'],['jumped','קפצו'],
-   ['tall','גבוה'],['neck','צוואר'],['leaves','עלים'],['noon','צהריים'],['sleeping','ישן'],['loudly','בקול רם'],['scared','מפוחד'],['tired','עייף']
+   ['summer','קיץ'],['river','נהר'],['quiet','שקט'],['tent','אוהל'],['collected','אספו'],['dry','יבש'],['sticks','מקלות'],['campfire','מדורה'],
+   ['corn','תירס'],['sky','שמיים'],['bright','זוהר'],['stars','כוכבים'],['moon','ירח'],['strange','מוזר'],['flashlight','פנס'],['hedgehog','קיפוד']
   ]},
   {type:'open',title:'A. Answer the questions',he:'חלק א: ענה על השאלות',sub:'כתוב תשובה קצרה באנגלית.',items:[
-   {q:"When did Noa's family go to the zoo?",he:'מתי המשפחה של נועה הלכה לגן החיות?',a:'Last Friday.',need:[['friday']]},
-   {q:'What was the weather like?',he:'איך היה מזג האוויר?',a:'Sunny and warm.',need:[['sunny','warm','hot','nice']]},
-   {q:'What did the monkeys eat?',he:'מה הקופים אכלו?',a:'Bananas.',need:[['bananas','banana']]},
-   {q:'What was the giraffe eating?',he:'מה הג׳ירפה אכלה?',a:'Leaves.',need:[['leaves','leaf']]},
-   {q:"Why did Ben hold Mom's hand?",he:'למה בן החזיק את היד של אמא?',a:'Because he was scared.',need:[['scared','afraid']]},
-   {q:'What did Noa buy at the gift shop?',he:'מה נועה קנתה בחנות המתנות?',a:'A small toy elephant.',need:[['elephant']]}
+   {q:'Who went camping with Omer?',he:'מי יצא לקמפינג עם עומר?',a:'His dad.',need:[['dad','father']]},
+   {q:'Where did they put up the tent?',he:'איפה הם הקימו את האוהל?',a:'Between two trees, next to a river.',need:[['trees','tree','river']]},
+   {q:'What did they cook on the fire?',he:'מה הם בישלו על האש?',a:'Corn and potatoes.',need:[['corn','potatoes','potato']]},
+   {q:'What did Dad show Omer through the telescope?',he:'מה אבא הראה לעומר בטלסקופ?',a:'The moon.',need:[['moon']]},
+   {q:'What made the strange sound?',he:'מה עשה את הרעש המוזר?',a:'A hedgehog.',need:[['hedgehog']]},
+   {q:'What did they do in the morning?',he:'מה הם עשו בבוקר?',a:'They swam in the river and packed their bags.',need:[['swam','swim','packed','pack','river','bags']]}
   ]},
   {type:'tf',title:'B. True or False',he:'חלק ב: נכון או לא נכון',sub:'בחר True אם המשפט נכון לפי הסיפור, או False אם לא.',items:[
-   {q:'Dad bought three tickets.',he:'אבא קנה שלושה כרטיסים.',a:false,why:'Dad bought four tickets.'},
-   {q:'The monkeys were funny.',he:'הקופים היו מצחיקים.',a:true,why:'The monkeys were very funny.'},
-   {q:'The family ate lunch in a restaurant.',he:'המשפחה אכלה צהריים במסעדה.',a:false,why:'They sat under a big tree and ate sandwiches.'},
-   {q:'One lion was sleeping on a rock.',he:'אריה אחד ישן על סלע.',a:true,why:'One lion was sleeping on a rock.'},
-   {q:'Noa was sad at the end of the day.',he:'נועה הייתה עצובה בסוף היום.',a:false,why:'She was tired but very happy.'}
+   {q:'The tent was green.',he:'האוהל היה ירוק.',a:true,why:'They put up a green tent.'},
+   {q:'They cooked fish on the fire.',he:'הם בישלו דגים על האש.',a:false,why:'They cooked corn and potatoes.'},
+   {q:'There were only a few stars in the sky.',he:'היו רק כמה כוכבים בשמיים.',a:false,why:'There were hundreds of bright stars.'},
+   {q:'Omer was a little afraid at night.',he:'עומר פחד קצת בלילה.',a:true,why:'He was a little afraid, so he took his flashlight.'},
+   {q:'The river was warm.',he:'הנהר היה חם.',a:false,why:'They swam in the cold river.'}
   ]},
   {type:'find',title:'C. Find in the text',he:'חלק ג: מצא בטקסט',sub:'חפש בסיפור והעתק את המילים.',items:[
-   {q:'Two animals at the zoo',he:'שתי חיות בגן החיות',n:2,words:['monkeys','giraffe','lions','lion','elephant'],a:'monkeys, giraffe, lions, elephant (any two)'},
-   {q:'Two people in the family',he:'שני אנשים במשפחה',n:2,words:['dad','mom','brother','ben','noa'],a:'Dad, Mom, Ben (any two)'},
-   {q:'The opposite of "short"',he:'ההפך של "נמוך" או "קצר"',n:1,words:['tall','long'],a:'tall / long'}
+   {q:'Two foods they cooked',he:'שני מאכלים שהם בישלו',n:2,words:['corn','potatoes'],a:'corn, potatoes'},
+   {q:'Two things in the sky at night',he:'שני דברים בשמיים בלילה',n:2,words:['stars','moon'],a:'stars, moon'},
+   {q:'The opposite of "wet"',he:'ההפך של "רטוב"',n:1,words:['dry'],a:'dry'}
   ]}
  ]
 }
